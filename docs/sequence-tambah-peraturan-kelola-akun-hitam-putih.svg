@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="1518" viewBox="0 0 1780 1518">
+  <rect x="0" y="0" width="1780" height="1518" fill="#FFFFFF" />
+  <rect x="20" y="20" width="1740" height="1478" fill="none" stroke="#000000" stroke-width="1.6" />
+  <text x="890" y="64" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="0.6" fill="#000000">SEQUENCE DIAGRAM TAMBAH PERATURAN (WEB CRAWLER &amp; PDF) DAN KELOLA AKUN</text>
+  <line x1="60" y1="80" x2="1720" y2="80" stroke="#000000" stroke-width="1" />
+  <g id="lifelines" stroke="#A6A6A6" stroke-width="1.5" stroke-dasharray="7 7">
+    <line x1="151" y1="206" x2="151" y2="1388" />
+    <line x1="520.5" y1="206" x2="520.5" y2="1388" />
+    <line x1="890" y1="206" x2="890" y2="1388" />
+    <line x1="1259.5" y1="206" x2="1259.5" y2="1388" />
+    <line x1="1629" y1="206" x2="1629" y2="1388" />
+  </g>
+  <rect x="46" y="118" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="151" y="150" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Pengelola</text>
+  <text x="151" y="171" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">(Browser)</text>
+  <rect x="415.5" y="118" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="520.5" y="150" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Blade Form +</text>
+  <text x="520.5" y="171" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Middleware Pengelola</text>
+  <rect x="785" y="118" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="890" y="150" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">TambahPeraturan &amp;</text>
+  <text x="890" y="171" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">AdminController</text>
+  <rect x="1154.5" y="118" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="1259.5" y="150" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">UrlCrawler &amp;</text>
+  <text x="1259.5" y="171" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Smalot PdfParser</text>
+  <rect x="1524" y="118" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="1629" y="150" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Portal JDIH BPK &amp;</text>
+  <text x="1629" y="171" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Database MySQL</text>
+  <rect x="46" y="1388" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="151" y="1420" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Pengelola</text>
+  <text x="151" y="1441" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">(Browser)</text>
+  <rect x="415.5" y="1388" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="520.5" y="1420" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Blade Form +</text>
+  <text x="520.5" y="1441" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Middleware Pengelola</text>
+  <rect x="785" y="1388" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="890" y="1420" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">TambahPeraturan &amp;</text>
+  <text x="890" y="1441" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">AdminController</text>
+  <rect x="1154.5" y="1388" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="1259.5" y="1420" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">UrlCrawler &amp;</text>
+  <text x="1259.5" y="1441" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Smalot PdfParser</text>
+  <rect x="1524" y="1388" width="210" height="88" rx="4" ry="4" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="1629" y="1420" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">Portal JDIH BPK &amp;</text>
+  <text x="1629" y="1441" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#000000">Database MySQL</text>
+  <g id="flow">
+    <rect x="44" y="268" width="678.8000000000001" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+    <text x="58" y="294" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">[Alur A] Tambah Peraturan via URL Crawler / Ekstraksi PDF / Manual</text>
+    <rect x="145" y="377" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="514.5" y="377" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="151" y1="392" x2="515.5" y2="392" stroke="#000000" stroke-width="1.6" />
+    <polygon points="518.5,392 503.5,385.5 503.5,398.5" fill="#000000" />
+    <rect x="78.125" y="359" width="515.25" height="23" fill="#FFFFFF" />
+    <text x="335.75" y="376" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">1. Isi URL JDIH, jenis, nomor, tahun, wilayah, sektor &amp; kirim</text>
+    <rect x="514.5" y="455" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="884" y="455" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="520.5" y1="470" x2="885" y2="470" stroke="#000000" stroke-width="1.6" />
+    <polygon points="888,470 873,463.5 873,476.5" fill="#000000" />
+    <rect x="443.5" y="437" width="523.5" height="23" fill="#FFFFFF" />
+    <text x="705.25" y="454" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">2. CheckRole (role:pengelola) &amp; CSRF -&gt; POST /tambah-peraturan</text>
+    <rect x="884" y="533" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="1253.5" y="533" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="890" y1="548" x2="1254.5" y2="548" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1257.5,548 1242.5,541.5 1242.5,554.5" fill="#000000" />
+    <rect x="957.375" y="515" width="234.75" height="23" fill="#FFFFFF" />
+    <text x="1074.75" y="532" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">3. UrlCrawler::crawl(input)</text>
+    <rect x="1253.5" y="611" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="1623" y="611" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="1259.5" y1="626" x2="1624" y2="626" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1627,626 1612,619.5 1612,632.5" fill="#000000" />
+    <rect x="1219.625" y="593" width="449.25" height="23" fill="#FFFFFF" />
+    <text x="1444.25" y="610" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">4. HTTP GET halaman JDIH BPK &amp; unduh berkas PDF resmi</text>
+    <rect x="1623" y="689" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="1253.5" y="689" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="1629" y1="704" x2="1264.5" y2="704" stroke="#000000" stroke-width="1.6" stroke-dasharray="9 7" />
+    <polygon points="1261.5,704 1276.5,697.5 1276.5,710.5" fill="#000000" />
+    <rect x="1167.75" y="671" width="548.25" height="23" fill="#FFFFFF" />
+    <text x="1441.875" y="688" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">5. HTML metadata, relasi status &amp; teks pasal (filter OCR/ampiran)</text>
+    <rect x="1253.5" y="767" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="1623" y="767" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="1259.5" y1="782" x2="1624" y2="782" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1627,782 1612,775.5 1612,788.5" fill="#000000" />
+    <rect x="1207.25" y="749" width="474" height="23" fill="#FFFFFF" />
+    <text x="1444.25" y="766" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">6. DB transaction: INSERT peraturan + batch INSERT pasal</text>
+    <rect x="884" y="845" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="145" y="845" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="890" y1="860" x2="156" y2="860" stroke="#000000" stroke-width="1.6" stroke-dasharray="9 7" />
+    <polygon points="153,860 168,853.5 168,866.5" fill="#000000" />
+    <rect x="283.5" y="827" width="474" height="23" fill="#FFFFFF" />
+    <text x="520.5" y="844" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">7. Tampilkan alert sukses beserta jumlah pasal terindeks</text>
+    <line x1="44" y1="956" x2="1736" y2="956" stroke="#BFBFBF" stroke-width="1.2" stroke-dasharray="6 6" />
+    <rect x="44" y="956" width="629.8000000000001" height="40" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+    <text x="58" y="982" font-family="'Segoe UI', Arial, sans-serif" font-size="17.5" font-weight="700" fill="#000000">[Alur B] Reset Kata Sandi Akun Operasional (Khusus Pengelola)</text>
+    <rect x="145" y="1065" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="514.5" y="1065" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="151" y1="1080" x2="515.5" y2="1080" stroke="#000000" stroke-width="1.6" />
+    <polygon points="518.5,1080 503.5,1073.5 503.5,1086.5" fill="#000000" />
+    <rect x="64" y="1047" width="556.5" height="23" fill="#FFFFFF" />
+    <text x="342.25" y="1064" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">8. Pilih akun target (Pengelola/Perancang) &amp; sandi baru (&gt;= 6 kar)</text>
+    <rect x="514.5" y="1143" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="884" y="1143" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="520.5" y1="1158" x2="885" y2="1158" stroke="#000000" stroke-width="1.6" />
+    <polygon points="888,1158 873,1151.5 873,1164.5" fill="#000000" />
+    <rect x="493" y="1125" width="424.5" height="23" fill="#FFFFFF" />
+    <text x="705.25" y="1142" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">9. CheckRole (role:pengelola) -&gt; POST /kelola-akun</text>
+    <rect x="884" y="1221" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="1623" y="1221" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="890" y1="1236" x2="1624" y2="1236" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1627,1236 1612,1229.5 1612,1242.5" fill="#000000" />
+    <rect x="993.625" y="1203" width="531.75" height="23" fill="#FFFFFF" />
+    <text x="1259.5" y="1220" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">10. UPDATE pengguna SET kata_sandi=bcrypt, diubah_terakhir_oleh</text>
+    <rect x="884" y="1299" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <rect x="145" y="1299" width="12" height="30" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+    <line x1="890" y1="1314" x2="156" y2="1314" stroke="#000000" stroke-width="1.6" stroke-dasharray="9 7" />
+    <polygon points="153,1314 168,1307.5 168,1320.5" fill="#000000" />
+    <rect x="271.125" y="1281" width="498.75" height="23" fill="#FFFFFF" />
+    <text x="520.5" y="1298" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="16.5" fill="#000000">11. Tampilkan notifikasi sukses &amp; perbarui tabel akun aktif</text>
+  </g>
+</svg>

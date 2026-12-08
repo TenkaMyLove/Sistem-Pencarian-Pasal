@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="602" viewBox="0 0 760 602">
+  <rect x="0" y="0" width="760" height="602" fill="#FFFFFF" />
+  <rect x="24" y="20" width="712" height="562" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+  <line x1="24" y1="54" x2="736" y2="54" stroke="#000000" stroke-width="1.4" />
+  <line x1="380" y1="20" x2="380" y2="582" stroke="#000000" stroke-width="1.3" />
+
+  <text x="202" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Pengelola / Admin</text>
+  <text x="558" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Sistem</text>
+
+  <g id="edges">
+    <polyline points="202.0,107.0 202.0,137.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,137 197,129 207,129" fill="#000000" />
+<polyline points="318.0,165.0 450.0,165.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="450,165 442,160 442,170" fill="#000000" />
+<polyline points="558.0,193.0 558.0,217.5 202.0,217.5 202.0,242.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,242 197,234 207,234" fill="#000000" />
+<polyline points="202.0,298.0 202.0,339.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,339 197,331 207,331" fill="#000000" />
+<polyline points="299.0,360.0 442.0,360.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="442,360 434,355 434,365" fill="#000000" />
+<polyline points="558.0,388.0 558.0,432.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,432 553,424 563,424" fill="#000000" />
+<polyline points="558.0,488.0 558.0,528.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,528 553,520 563,520" fill="#000000" />
+
+  </g>
+  <g id="nodes">
+    <circle cx="202" cy="90" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+<rect x="86" y="137" width="232" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menekan tombol Edit</text>
+<text x="202" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Peraturan pada kartu hasil</text>
+<rect x="450" y="137" width="216" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menampilkan modal/dialog</text>
+<text x="558" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">berisi data peraturan</text>
+<rect x="90" y="242" width="224" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="266" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Mengubah judul, status,</text>
+<text x="202" y="282" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">wilayah, sektor, atau URL</text>
+<rect x="105" y="339" width="194" height="42" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="364" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menekan tombol Simpan</text>
+<rect x="442" y="332" width="232" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="356" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Memvalidasi &amp; memperbarui</text>
+<text x="558" y="372" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">baris pada tabel peraturan</text>
+<rect x="442" y="432" width="232" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="456" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menyegarkan daftar hasil</text>
+<text x="558" y="472" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">pencarian (refreshResults)</text>
+<circle cx="558" cy="545" r="16" fill="#000000" stroke="#000000" stroke-width="1.8" />
+
+  </g>
+</svg>

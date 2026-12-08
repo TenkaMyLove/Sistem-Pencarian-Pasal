@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1760" height="1360" viewBox="0 0 1760 1360">
+  <rect x="0" y="0" width="1760" height="1360" fill="#FFFFFF" />
+  <rect x="20" y="20" width="1720" height="1320" fill="none" stroke="#000000" stroke-width="1.6" />
+
+  <text x="880" y="60" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="0.8" fill="#000000">FLOWCHART SISTEM PENCARIAN PASAL &amp; HARMONISASI HUKUM</text>
+  <text x="880" y="88" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" fill="#000000">Divisi P3H Kanwil Kementerian Hukum Kalimantan Selatan (3 Peran: Tamu, Perancang, Pengelola)</text>
+  <line x1="55" y1="106" x2="1705" y2="106" stroke="#000000" stroke-width="1.2" />
+
+  <g id="lines">
+    <polyline points="460.0,184.0 460.0,222.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,222 454.5,213 465.5,213" fill="#000000" />
+    <polyline points="460.0,278.0 460.0,322.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,322 454.5,313 465.5,313" fill="#000000" />
+    <polyline points="460.0,378.0 460.0,422.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,422 454.5,413 465.5,413" fill="#000000" />
+    <polyline points="460.0,478.0 460.0,521.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,521 454.5,512 465.5,512" fill="#000000" />
+    <polyline points="460.0,579.0 460.0,623.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,623 454.5,614 465.5,614" fill="#000000" />
+    <polyline points="460.0,717.0 460.0,767.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,767 454.5,758 465.5,758" fill="#000000" />
+    <polyline points="355.0,670.0 75.0,670.0 75.0,1215.0 735.0,1215.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="735,1215 726,1209.5 726,1220.5" fill="#000000" />
+    <polyline points="460.0,823.0 460.0,868.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,868 454.5,859 465.5,859" fill="#000000" />
+    <polyline points="460.0,922.0 460.0,959.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="460,959 454.5,950 465.5,950" fill="#000000" />
+    <polyline points="355.0,1005.0 195.0,1005.0 195.0,921.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="195,921 189.5,930 200.5,930" fill="#000000" />
+    <polyline points="195.0,869.0 195.0,795.0 305.0,795.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="305,795 296,789.5 296,800.5" fill="#000000" />
+    <polyline points="565.0,1005.0 695.0,1005.0 695.0,165.0 1037.5,165.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1037.5,165 1028.5,159.5 1028.5,170.5" fill="#000000" />
+    <polyline points="1190.0,193.0 1190.0,232.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,232 1184.5,223 1195.5,223" fill="#000000" />
+    <polyline points="1077.5,280.0 925.0,280.0 925.0,392.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="925,392 919.5,383 930.5,383" fill="#000000" />
+    <polyline points="1302.5,280.0 1435.0,280.0 1435.0,392.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1435,392 1429.5,383 1440.5,383" fill="#000000" />
+    <polyline points="925.0,448.0 925.0,506.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="925,506 919.5,497 930.5,497" fill="#000000" />
+    <polyline points="925.0,564.0 925.0,622.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="925,622 919.5,613 930.5,613" fill="#000000" />
+    <polyline points="1435.0,448.0 1435.0,489.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1435,489 1429.5,480 1440.5,480" fill="#000000" />
+    <polyline points="1327.5,535.0 1074.0,535.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1074,535 1083,529.5 1083,540.5" fill="#000000" />
+    <polyline points="1435.0,581.0 1435.0,608.0 1265.0,608.0 1265.0,636.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1265,636 1259.5,627 1270.5,627" fill="#000000" />
+    <polyline points="1542.5,535.0 1565.0,535.0 1565.0,636.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1565,636 1559.5,627 1570.5,627" fill="#000000" />
+    <polyline points="1265.0,694.0 1265.0,737.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1265,737 1259.5,728 1270.5,728" fill="#000000" />
+    <polyline points="1565.0,694.0 1565.0,737.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1565,737 1559.5,728 1570.5,728" fill="#000000" />
+    <polyline points="925.0,678.0 925.0,825.0 1190.0,825.0 1190.0,857.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,857 1184.5,848 1195.5,848" fill="#000000" />
+    <polyline points="1265.0,793.0 1265.0,825.0 1190.0,825.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,825 1199,819.5 1199,830.5" fill="#000000" />
+    <polyline points="1565.0,793.0 1565.0,825.0 1265.0,825.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1265,825 1274,819.5 1274,830.5" fill="#000000" />
+    <polyline points="1190.0,913.0 1190.0,949.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,949 1184.5,940 1195.5,940" fill="#000000" />
+    <polyline points="1085.0,995.0 755.0,995.0 755.0,212.0 1190.0,212.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,212 1181,206.5 1181,217.5" fill="#000000" />
+    <polyline points="1190.0,1041.0 1190.0,1083.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="1190,1083 1184.5,1074 1195.5,1074" fill="#000000" />
+    <polyline points="1190.0,1137.0 1190.0,1215.0 915.0,1215.0" fill="none" stroke="#000000" stroke-width="1.6" />
+    <polygon points="915,1215 924,1209.5 924,1220.5" fill="#000000" />
+  </g>
+  <g id="shapes">
+    <rect x="375" y="136" width="170" height="48" rx="24" ry="24" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+    <rect x="305" y="222" width="310" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="316.0,322.0 636.0,322.0 604.0,378.0 284.0,378.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="305" y="422" width="310" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="311.0,521.0 641.0,521.0 609.0,579.0 279.0,579.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="460,623 565,670 460,717 355,670" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+    <polygon points="321.0,767.0 631.0,767.0 599.0,823.0 289.0,823.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="312.5" y="868" width="295" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="460,959 565,1005 460,1051 355,1005" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+    <polygon points="123.5,869.0 298.5,869.0 266.5,921.0 91.5,921.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="1037.5" y="137" width="305" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="1190,232 1302.5,280 1190,328 1077.5,280" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+    <rect x="797.5" y="392" width="255" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="808.5,506.0 1073.5,506.0 1041.5,564.0 776.5,564.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="797.5" y="622" width="255" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="1292.5" y="392" width="285" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="1435,489 1542.5,535 1435,581 1327.5,535" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+    <polygon points="1161.0,636.0 1401.0,636.0 1369.0,694.0 1129.0,694.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="1145" y="737" width="240" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="1471.0,636.0 1691.0,636.0 1659.0,694.0 1439.0,694.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="1455" y="737" width="220" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="1048.5,857.0 1363.5,857.0 1331.5,913.0 1016.5,913.0" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <polygon points="1190,949 1295,995 1190,1041 1085,995" fill="#FFFFFF" stroke="#000000" stroke-width="2.0" />
+    <rect x="1042.5" y="1083" width="295" height="54" fill="#FFFFFF" stroke="#000000" stroke-width="1.9" />
+    <rect x="735" y="1190" width="180" height="50" rx="25" ry="25" fill="#FFFFFF" stroke="#000000" stroke-width="2.2" />
+  </g>
+  <g id="labels">
+    <text x="460.0" y="164.5" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Mulai</text>
+    <text x="460.0" y="246.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Membuka Halaman Utama (/pencarian)</text>
+    <text x="460.0" y="263.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Set Sesi Default: Tamu (Publik)</text>
+    <text x="460.0" y="346.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Input Kata Kunci Pencarian</text>
+    <text x="460.0" y="362.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">&amp; Pilih Filter Wilayah / Sektor</text>
+    <text x="460.0" y="446.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Eksekusi Query UNION ALL</text>
+    <text x="460.0" y="463.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">pada Tabel peraturan dan pasal</text>
+    <text x="460.0" y="546.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Tampilkan Hasil Pencarian Pasal,</text>
+    <text x="460.0" y="562.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Detil Status Relasi &amp; Dokumen Asli</text>
+    <text x="460.0" y="666.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Login sebagai</text>
+    <text x="460.0" y="682.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Staf?</text>
+    <text x="460.0" y="791.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Input Username &amp; Kata Sandi</text>
+    <text x="460.0" y="807.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">pada Halaman Login (/login)</text>
+    <text x="460.0" y="891.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Verifikasi Hash Bcrypt</text>
+    <text x="460.0" y="908.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">pada Tabel pengguna</text>
+    <text x="460.0" y="1001.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Kredensial</text>
+    <text x="460.0" y="1017.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Valid?</text>
+    <text x="195.0" y="891.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Tampilkan Pesan</text>
+    <text x="195.0" y="907.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Error Login</text>
+    <text x="1190.0" y="161.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Buat Sesi Login Terenkripsi</text>
+    <text x="1190.0" y="178.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">&amp; Muat Dashboard Staf</text>
+    <text x="1190.0" y="276.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Periksa Peran</text>
+    <text x="1190.0" y="292.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Pengguna?</text>
+    <text x="925.0" y="416.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Akses Pencarian Pasal &amp;</text>
+    <text x="925.0" y="433.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Menu Jadwal Rapat (/jadwal)</text>
+    <text x="925.0" y="531.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Input / Ubah / Hapus Jadwal</text>
+    <text x="925.0" y="547.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">atau Filter Pokja &amp; Cetak</text>
+    <text x="925.0" y="646.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Simpan Perubahan ke Tabel</text>
+    <text x="925.0" y="663.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">jadwal_rapat_harmonisasi</text>
+    <text x="1435.0" y="416.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Akses Penuh: Pencarian, Jadwal,</text>
+    <text x="1435.0" y="433.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Kurasi Peraturan &amp; Kelola Akun</text>
+    <text x="1435.0" y="531.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Pilih Fitur</text>
+    <text x="1435.0" y="547.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Pengelola?</text>
+    <text x="1265.0" y="661.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Input URL Crawler / Edit &amp;</text>
+    <text x="1265.0" y="677.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Hapus Peraturan atau Pasal</text>
+    <text x="1265.0" y="761.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Simpan / Update / Hapus pada</text>
+    <text x="1265.0" y="778.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Tabel peraturan &amp; pasal</text>
+    <text x="1565.0" y="661.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Input Kata Sandi Baru Staf</text>
+    <text x="1565.0" y="677.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">pada Menu /kelola-akun</text>
+    <text x="1565.0" y="761.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Hash Bcrypt &amp; Update</text>
+    <text x="1565.0" y="778.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Tabel pengguna</text>
+    <text x="1190.0" y="881.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">Tampilkan Pembaruan Data</text>
+    <text x="1190.0" y="897.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#000000">&amp; Notifikasi Status Berhasil</text>
+    <text x="1190.0" y="991.3" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">Keluar Sesi</text>
+    <text x="1190.0" y="1007.8" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">(Logout)?</text>
+    <text x="1190.0" y="1106.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">Hapus Sesi Cookie (/logout)</text>
+    <text x="1190.0" y="1123.0" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="400" fill="#000000">&amp; Kembali ke Halaman Utama</text>
+    <text x="825.0" y="1219.5" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14" font-weight="700" fill="#000000">Selesai</text>
+    <rect x="467.8" y="730" width="28.4" height="18" fill="#FFFFFF" />
+    <text x="482" y="743" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Ya</text>
+    <rect x="260" y="645" width="50" height="18" fill="#FFFFFF" />
+    <text x="285" y="658" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Tidak</text>
+    <rect x="260" y="980" width="50" height="18" fill="#FFFFFF" />
+    <text x="285" y="993" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Tidak</text>
+    <rect x="610.8" y="980" width="28.4" height="18" fill="#FFFFFF" />
+    <text x="625" y="993" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Ya</text>
+    <rect x="955.6" y="255" width="78.8" height="18" fill="#FFFFFF" />
+    <text x="995" y="268" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Perancang</text>
+    <rect x="1330.6" y="255" width="78.8" height="18" fill="#FFFFFF" />
+    <text x="1370" y="268" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Pengelola</text>
+    <rect x="1176.4" y="510" width="57.2" height="18" fill="#FFFFFF" />
+    <text x="1205" y="523" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Jadwal</text>
+    <rect x="1269" y="584" width="122" height="18" fill="#FFFFFF" />
+    <text x="1330" y="597" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Peraturan/Pasal</text>
+    <rect x="1568.4" y="570" width="93.2" height="18" fill="#FFFFFF" />
+    <text x="1615" y="583" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Kelola Akun</text>
+    <rect x="895" y="970" width="50" height="18" fill="#FFFFFF" />
+    <text x="920" y="983" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Tidak</text>
+    <rect x="1197.8" y="1052" width="28.4" height="18" fill="#FFFFFF" />
+    <text x="1212" y="1065" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="700" fill="#000000">Ya</text>
+  </g>
+  <g id="legend">
+    
+  <rect x="115" y="1070" width="545" height="115" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <text x="131" y="1093" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#000000">LEGENDA SIMBOL FLOWCHART:</text>
+
+  <!-- Terminator -->
+  <rect x="133" y="1108" width="70" height="24" rx="12" ry="12" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <text x="215" y="1124" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#000000">Terminator (Mulai / Selesai)</text>
+
+  <!-- Process -->
+  <rect x="133" y="1144" width="70" height="24" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <text x="215" y="1160" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#000000">Proses Sistem / Basis Data</text>
+
+  <!-- Input/Output -->
+  <polygon points="413,1108 473,1108 461,1132 401,1132" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <text x="487" y="1124" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#000000">Input / Output Data</text>
+
+  <!-- Decision -->
+  <polygon points="437,1141 472,1156 437,1171 402,1156" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <text x="487" y="1160" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#000000">Percabangan (Decision)</text>
+
+  </g>
+</svg>

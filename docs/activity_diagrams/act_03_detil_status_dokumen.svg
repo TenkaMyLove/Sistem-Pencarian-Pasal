@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="612" viewBox="0 0 760 612">
+  <rect x="0" y="0" width="760" height="612" fill="#FFFFFF" />
+  <rect x="24" y="20" width="712" height="572" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+  <line x1="24" y1="54" x2="736" y2="54" stroke="#000000" stroke-width="1.4" />
+  <line x1="380" y1="20" x2="380" y2="592" stroke="#000000" stroke-width="1.3" />
+
+  <text x="202" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Pengguna (Tamu / Staf)</text>
+  <text x="558" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Sistem</text>
+
+  <g id="edges">
+    <polyline points="202.0,107.0 202.0,137.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,137 197,129 207,129" fill="#000000" />
+<polyline points="202.0,193.0 202.0,227.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,227 197,219 207,219" fill="#000000" />
+<polyline points="277.0,255.0 434.5,255.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="434.5,255 426.5,250 426.5,260" fill="#000000" />
+<polyline points="558.0,283.0 558.0,323.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,323 553,315 563,315" fill="#000000" />
+<polyline points="558.0,397.0 558.0,417.0 202.0,417.0 202.0,437.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,437 197,429 207,429" fill="#000000" />
+<polyline points="310.0,465.0 457.5,465.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="457.5,465 449.5,460 449.5,470" fill="#000000" />
+<polyline points="558.0,493.0 558.0,538.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,538 553,530 563,530" fill="#000000" />
+
+  </g>
+  <g id="nodes">
+    <circle cx="202" cy="90" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+<rect x="97.5" y="137" width="209" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Melihat kartu peraturan</text>
+<text x="202" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">pada hasil pencarian</text>
+<rect x="127" y="227" width="150" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="251" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menekan tombol</text>
+<text x="202" y="267" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Detil Status</text>
+<rect x="434.5" y="227" width="247" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="251" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Mengambil status_detail_json</text>
+<text x="558" y="267" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">dari tabel peraturan</text>
+<rect x="453.5" y="323" width="209" height="74" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="348" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menampilkan modal/sheet</text>
+<text x="558" y="364" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">relasi hukum &amp; sorotan</text>
+<text x="558" y="380" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">rujukan pasal kuning</text>
+<rect x="94" y="437" width="216" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="461" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Mengklik tautan regulasi</text>
+<text x="202" y="477" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">relasi / Dokumen Asli</text>
+<rect x="457.5" y="437" width="201" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="461" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Membuka dokumen resmi</text>
+<text x="558" y="477" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">JDIH / BPK di tab baru</text>
+<circle cx="558" cy="555" r="16" fill="#000000" stroke="#000000" stroke-width="1.8" />
+
+  </g>
+</svg>

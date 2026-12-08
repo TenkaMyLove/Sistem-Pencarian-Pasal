@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="602" viewBox="0 0 760 602">
+  <rect x="0" y="0" width="760" height="602" fill="#FFFFFF" />
+  <rect x="24" y="20" width="712" height="562" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+  <line x1="24" y1="54" x2="736" y2="54" stroke="#000000" stroke-width="1.4" />
+  <line x1="380" y1="20" x2="380" y2="582" stroke="#000000" stroke-width="1.3" />
+
+  <text x="202" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Staf (Perancang/Pengelola/Admin)</text>
+  <text x="558" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Sistem</text>
+
+  <g id="edges">
+    <polyline points="202.0,107.0 202.0,137.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,137 197,129 207,129" fill="#000000" />
+<polyline points="302.5,165.0 434.5,165.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="434.5,165 426.5,160 426.5,170" fill="#000000" />
+<polyline points="558.0,193.0 558.0,237.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,237 553,229 563,229" fill="#000000" />
+<polyline points="558.0,293.0 558.0,312.5 202.0,312.5 202.0,332.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,332 197,324 207,324" fill="#000000" />
+<polyline points="321.5,360.0 453.5,360.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="453.5,360 445.5,355 445.5,365" fill="#000000" />
+<polyline points="558.0,388.0 558.0,410.0 202.0,410.0 202.0,432.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,432 197,424 207,424" fill="#000000" />
+<polyline points="302.5,460.0 446.0,460.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="446,460 438,455 438,465" fill="#000000" />
+<polyline points="558.0,488.0 558.0,528.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,528 553,520 563,520" fill="#000000" />
+
+  </g>
+  <g id="nodes">
+    <circle cx="202" cy="90" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+<rect x="101.5" y="137" width="201" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Memilih menu</text>
+<text x="202" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Jadwal Rapat (/jadwal)</text>
+<rect x="434.5" y="137" width="247" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Mengambil daftar agenda dari</text>
+<text x="558" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">jadwal_rapat_harmonisasi</text>
+<rect x="442" y="237" width="232" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="261" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menampilkan tabel / daftar</text>
+<text x="558" y="277" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">jadwal rapat harmonisasi</text>
+<rect x="82.5" y="332" width="239" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="356" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Memilih filter Pokja</text>
+<text x="202" y="372" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">(Semua / Pokja 1 / Pokja 2)</text>
+<rect x="453.5" y="332" width="209" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="356" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menyaring agenda sesuai</text>
+<text x="558" y="372" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Tim Pokja terpilih</text>
+<rect x="101.5" y="432" width="201" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="456" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menekan Cetak Mingguan</text>
+<text x="202" y="472" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">(pada aplikasi Mobile)</text>
+<rect x="446" y="432" width="224" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="456" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menyusun ringkasan jadwal</text>
+<text x="558" y="472" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">mingguan siap salin</text>
+<circle cx="558" cy="545" r="16" fill="#000000" stroke="#000000" stroke-width="1.8" />
+
+  </g>
+</svg>

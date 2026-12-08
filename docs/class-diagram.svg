@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1190" height="1410" viewBox="0 0 1190 1410">
+  <rect x="0" y="0" width="1190" height="1410" fill="#FFFFFF" />
+  <g id="relations">
+    
+    <line x1="455.0" y1="191.0" x2="320.0" y2="191.0" stroke="#000000" stroke-width="1.6" />
+    <polygon points="455.0,191.0 443.0,182.0 431.0,191.0 443.0,200.0" fill="#000000" stroke="#000000" stroke-width="1" />
+  
+    
+    <line x1="735.0" y1="178.0" x2="870.0" y2="178.0" stroke="#000000" stroke-width="1.6" />
+    <polygon points="735.0,178.0 747.0,187.0 759.0,178.0 747.0,169.0" fill="#000000" stroke="#000000" stroke-width="1" />
+  
+    
+    <line x1="595.0" y1="342.0" x2="595.0" y2="430.0" stroke="#000000" stroke-width="1.6" />
+    <polygon points="595.0,342.0 586.0,354.0 595.0,366.0 604.0,354.0" fill="#000000" stroke="#000000" stroke-width="1" />
+  
+    
+    <line x1="735.0" y1="697.0" x2="870.0" y2="697.0" stroke="#000000" stroke-width="1.6" />
+    <polygon points="735.0,697.0 747.0,706.0 759.0,697.0 747.0,688.0" fill="#000000" stroke="#000000" stroke-width="1" />
+  
+    
+    <line x1="185.0" y1="827.0" x2="185.0" y2="880.0" stroke="#000000" stroke-width="1.6" />
+    <polygon points="185.0,827.0 176.0,839.0 185.0,851.0 194.0,839.0" fill="#000000" stroke="#000000" stroke-width="1" />
+  
+  </g>
+  <g id="classes">
+    <rect x="50" y="40" width="270" height="302" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="50" y1="78" x2="320" y2="78" stroke="#000000" stroke-width="1.5" />
+  <text x="185" y="65" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">antrian_scraping</text>
+  <text x="62" y="109" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="62" y="135" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ sumber_scraping_id</text>
+  <text x="62" y="161" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ status_batch</text>
+  <text x="62" y="187" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ halaman_terakhir_diproses</text>
+  <line x1="50" y1="210" x2="320" y2="210" stroke="#000000" stroke-width="1.5" />
+  <text x="62" y="241" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="62" y="267" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ create()</text>
+  <text x="62" y="293" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ update()</text>
+  <text x="62" y="319" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ delete()</text>
+    <rect x="455" y="40" width="280" height="302" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="455" y1="78" x2="735" y2="78" stroke="#000000" stroke-width="1.5" />
+  <text x="595" y="65" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">sumber_scraping</text>
+  <text x="467" y="109" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="467" y="135" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ nama_sumber</text>
+  <text x="467" y="161" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ url_dasar</text>
+  <text x="467" y="187" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ jadwal_crawl_terakhir</text>
+  <text x="467" y="213" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ jadwal_crawl_status_terakhir</text>
+  <line x1="455" y1="236" x2="735" y2="236" stroke="#000000" stroke-width="1.5" />
+  <text x="467" y="267" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="467" y="293" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ crawlFromUrl()</text>
+  <text x="467" y="319" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ runRecrawlCheck()</text>
+    <rect x="870" y="40" width="270" height="276" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="870" y1="78" x2="1140" y2="78" stroke="#000000" stroke-width="1.5" />
+  <text x="1005" y="65" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">log_kegagalan_crawl</text>
+  <text x="882" y="109" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="882" y="135" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ sumber_scraping_id</text>
+  <text x="882" y="161" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ waktu_kegagalan</text>
+  <text x="882" y="187" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ pesan_error</text>
+  <line x1="870" y1="210" x2="1140" y2="210" stroke="#000000" stroke-width="1.5" />
+  <text x="882" y="241" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="882" y="267" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ create()</text>
+  <text x="882" y="293" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ delete()</text>
+    <rect x="50" y="395" width="270" height="432" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="50" y1="433" x2="320" y2="433" stroke="#000000" stroke-width="1.5" />
+  <text x="185" y="420" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">pengguna</text>
+  <text x="62" y="464" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="62" y="490" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ username</text>
+  <text x="62" y="516" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ kata_sandi_terenkripsi</text>
+  <text x="62" y="542" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ peran</text>
+  <text x="62" y="568" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ diubah_terakhir_oleh</text>
+  <text x="62" y="594" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tanggal_kata_sandi_diubah</text>
+  <line x1="50" y1="617" x2="320" y2="617" stroke="#000000" stroke-width="1.5" />
+  <text x="62" y="648" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ showLogin()</text>
+  <text x="62" y="674" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ login()</text>
+  <text x="62" y="700" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tamu()</text>
+  <text x="62" y="726" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ logout()</text>
+  <text x="62" y="752" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="62" y="778" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ resetKataSandi()</text>
+  <text x="62" y="804" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ cekKataSandi()</text>
+    <rect x="50" y="880" width="270" height="510" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="50" y1="918" x2="320" y2="918" stroke="#000000" stroke-width="1.5" />
+  <text x="185" y="905" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">jadwal_rapat_harmonisasi</text>
+  <text x="62" y="949" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="62" y="975" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ jenis_rancangan</text>
+  <text x="62" y="1001" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tentang</text>
+  <text x="62" y="1027" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tanggal</text>
+  <text x="62" y="1053" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ jam</text>
+  <text x="62" y="1079" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ nama_kompilator</text>
+  <text x="62" y="1105" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tim_pokja</text>
+  <text x="62" y="1131" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ dibuat_oleh</text>
+  <text x="62" y="1157" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ created_at</text>
+  <text x="62" y="1183" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ updated_at</text>
+  <line x1="50" y1="1206" x2="320" y2="1206" stroke="#000000" stroke-width="1.5" />
+  <text x="62" y="1237" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="62" y="1263" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ modalTambah()</text>
+  <text x="62" y="1289" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ modalEdit()</text>
+  <text x="62" y="1315" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ store()</text>
+  <text x="62" y="1341" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ update()</text>
+  <text x="62" y="1367" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ destroy()</text>
+    <rect x="455" y="430" width="280" height="692" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="455" y1="468" x2="735" y2="468" stroke="#000000" stroke-width="1.5" />
+  <text x="595" y="455" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">peraturan</text>
+  <text x="467" y="499" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="467" y="525" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ jenis_peraturan</text>
+  <text x="467" y="551" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ nomor</text>
+  <text x="467" y="577" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tahun</text>
+  <text x="467" y="603" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ judul</text>
+  <text x="467" y="629" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ status</text>
+  <text x="467" y="655" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ status_detail</text>
+  <text x="467" y="681" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ status_detail_json</text>
+  <text x="467" y="707" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ wilayah</text>
+  <text x="467" y="733" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ sektor</text>
+  <text x="467" y="759" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ url_dokumen_asli</text>
+  <text x="467" y="785" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ status_tautan</text>
+  <text x="467" y="811" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tanggal_diambil</text>
+  <text x="467" y="837" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ tanggal_dicek_terakhir</text>
+  <line x1="455" y1="860" x2="735" y2="860" stroke="#000000" stroke-width="1.5" />
+  <text x="467" y="891" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="467" y="917" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ results()</text>
+  <text x="467" y="943" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ statusModal()</text>
+  <text x="467" y="969" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ editPeraturanModal()</text>
+  <text x="467" y="995" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ updatePeraturan()</text>
+  <text x="467" y="1021" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ destroyPeraturan()</text>
+  <text x="467" y="1047" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ simpan()</text>
+  <text x="467" y="1073" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ crawlFromUrl()</text>
+  <text x="467" y="1099" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ runRecrawlCheck()</text>
+    <rect x="870" y="520" width="270" height="354" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="870" y1="558" x2="1140" y2="558" stroke="#000000" stroke-width="1.5" />
+  <text x="1005" y="545" text-anchor="middle" font-family="Arial, 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#000000">pasal</text>
+  <text x="882" y="589" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ id</text>
+  <text x="882" y="615" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ peraturan_id</text>
+  <text x="882" y="641" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ nomor_pasal</text>
+  <text x="882" y="667" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ nomor_ayat</text>
+  <text x="882" y="693" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ teks_pasal</text>
+  <line x1="870" y1="716" x2="1140" y2="716" stroke="#000000" stroke-width="1.5" />
+  <text x="882" y="747" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ index()</text>
+  <text x="882" y="773" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ results()</text>
+  <text x="882" y="799" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ editPasalModal()</text>
+  <text x="882" y="825" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ updatePasal()</text>
+  <text x="882" y="851" font-family="Arial, 'Segoe UI', sans-serif" font-size="14" fill="#111111">+ destroyPasal()</text>
+  </g>
+</svg>

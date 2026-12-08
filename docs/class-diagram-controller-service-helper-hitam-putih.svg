@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1500" viewBox="0 0 1740 1500">
+  <rect x="0" y="0" width="1740" height="1500" fill="#FFFFFF" />
+  <rect x="20" y="20" width="1700" height="1460" fill="none" stroke="#000000" stroke-width="1.6" />
+  <text x="870" y="60" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="0.6" fill="#000000">CLASS DIAGRAM CONTROLLER, SERVICES, DAN HELPER APLIKASI WEB</text>
+  <text x="870" y="88" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" fill="#000000">Divisi P3H Kanwil Kementerian Hukum Kalimantan Selatan — Laravel 13 (app/Http/Controllers, app/Services, app/Support)</text>
+  <line x1="60" y1="104" x2="1680" y2="104" stroke="#000000" stroke-width="1" />
+  <rect x="94" y="123" width="297.6" height="26" fill="#FFFFFF" />
+  <text x="100" y="138" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#000000">CONTROLLER  (app/Http/Controllers)</text>
+  <line x1="100" y1="146" x2="480" y2="146" stroke="#000000" stroke-width="1.1" />
+  <rect x="94" y="843" width="213.60000000000002" height="26" fill="#FFFFFF" />
+  <text x="100" y="858" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#000000">SERVICES  (app/Services)</text>
+  <line x1="100" y1="866" x2="480" y2="866" stroke="#000000" stroke-width="1.1" />
+  <rect x="94" y="1153" width="188.4" height="26" fill="#FFFFFF" />
+  <text x="100" y="1168" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#000000">HELPER  (app/Support)</text>
+  <line x1="100" y1="1176" x2="480" y2="1176" stroke="#000000" stroke-width="1.1" />
+  <rect x="490" y="1153" width="96.00000000000001" height="26" fill="#FFFFFF" />
+  <text x="496" y="1168" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="1.4" fill="#000000">KETERANGAN</text>
+  <line x1="496" y1="1176" x2="876" y2="1176" stroke="#000000" stroke-width="1.1" />
+  <rect x="670" y="150" width="400" height="56" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="670" y1="206" x2="1070" y2="206" stroke="#000000" stroke-width="1.4" />
+  <text x="870" y="172" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">«abstract»</text>
+  <text x="870" y="194" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">Controller</text>
+  <rect x="100" y="240" width="380" height="140" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="100" y1="280" x2="480" y2="280" stroke="#000000" stroke-width="1.4" />
+  <text x="290" y="266" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">AuthController</text>
+  <text x="112" y="306" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ showLogin(Request): View</text>
+  <text x="112" y="328" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ login(Request): Response</text>
+  <text x="112" y="350" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ tamu(Request): RedirectResponse</text>
+  <text x="112" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ logout(Request): RedirectResponse</text>
+  <rect x="496" y="240" width="380" height="206" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="496" y1="280" x2="876" y2="280" stroke="#000000" stroke-width="1.4" />
+  <text x="686" y="266" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">JadwalController</text>
+  <text x="508" y="306" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ index(): View</text>
+  <text x="508" y="328" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ notifikasiHariIni(): JsonResponse</text>
+  <text x="508" y="350" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ modalTambah() / modalEdit(id): View</text>
+  <text x="508" y="372" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ store(Request): View</text>
+  <text x="508" y="394" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ update(Request, id) / destroy(id): View</text>
+  <text x="508" y="416" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- bolehUbah(Request): bool</text>
+  <text x="508" y="438" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- daftar() / tabel() / dataForm()</text>
+  <rect x="892" y="240" width="380" height="96" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="892" y1="280" x2="1272" y2="280" stroke="#000000" stroke-width="1.4" />
+  <text x="1082" y="266" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">NotifikasiController</text>
+  <text x="904" y="306" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ langganan(Request): JsonResponse</text>
+  <text x="904" y="328" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ berhenti(Request): JsonResponse</text>
+  <rect x="100" y="496" width="380" height="284" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="100" y1="536" x2="480" y2="536" stroke="#000000" stroke-width="1.4" />
+  <text x="290" y="522" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">SearchController</text>
+  <text x="112" y="562" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- search : SearchService</text>
+  <line x1="100" y1="570" x2="480" y2="570" stroke="#000000" stroke-width="1.3" />
+  <text x="112" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ index(Request): View</text>
+  <text x="112" y="614" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ results(Request): View</text>
+  <text x="112" y="636" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ statusModal(id, UrlCrawler): View</text>
+  <text x="112" y="658" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ editPeraturanModal(id): View</text>
+  <text x="112" y="680" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ updatePeraturan(Request, id)</text>
+  <text x="112" y="702" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ destroyPeraturan(id): Response</text>
+  <text x="112" y="724" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ editPasalModal(id): View</text>
+  <text x="112" y="746" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ updatePasal(Request, id)</text>
+  <text x="112" y="768" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ destroyPasal(id): Response</text>
+  <rect x="496" y="496" width="380" height="130" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="496" y1="536" x2="876" y2="536" stroke="#000000" stroke-width="1.4" />
+  <text x="686" y="522" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">TambahPeraturanController</text>
+  <text x="508" y="562" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- crawler : UrlCrawler</text>
+  <line x1="496" y1="570" x2="876" y2="570" stroke="#000000" stroke-width="1.3" />
+  <text x="508" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ form(): View</text>
+  <text x="508" y="614" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ simpan(Request): View</text>
+  <rect x="892" y="496" width="380" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="892" y1="536" x2="1272" y2="536" stroke="#000000" stroke-width="1.4" />
+  <text x="1082" y="522" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">AdminController</text>
+  <text x="904" y="562" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ index(): View</text>
+  <text x="904" y="584" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ resetKataSandi(Request): View</text>
+  <text x="904" y="606" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- tampil(status, pesan, error): View</text>
+  <rect x="1288" y="496" width="380" height="262" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="1288" y1="536" x2="1668" y2="536" stroke="#000000" stroke-width="1.4" />
+  <text x="1478" y="522" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">ApiController</text>
+  <text x="1300" y="562" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- search : SearchService   (REST API mobile)</text>
+  <line x1="1288" y1="570" x2="1668" y2="570" stroke="#000000" stroke-width="1.3" />
+  <text x="1300" y="592" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ health() / login(Request)</text>
+  <text x="1300" y="614" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ cari(Request) / detailPeraturan(id)</text>
+  <text x="1300" y="636" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ updatePeraturan() / hapusPeraturan()</text>
+  <text x="1300" y="658" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ updatePasal() / hapusPasal()</text>
+  <text x="1300" y="680" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ daftarJadwal() / jadwalHariIni()</text>
+  <text x="1300" y="702" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ tambahJadwal() / ubahJadwal() / hapusJadwal()</text>
+  <text x="1300" y="724" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ daftarPengguna() / resetKataSandi()</text>
+  <text x="1300" y="746" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ tambahPeraturan() / cronRecrawl() / cronNotifikasiJadwal()</text>
+  <rect x="100" y="880" width="380" height="152" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="100" y1="920" x2="480" y2="920" stroke="#000000" stroke-width="1.4" />
+  <text x="290" y="906" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">SearchService</text>
+  <text x="112" y="946" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- SELECT_FIELDS : string (konstanta)</text>
+  <line x1="100" y1="954" x2="480" y2="954" stroke="#000000" stroke-width="1.3" />
+  <text x="112" y="976" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ cari(q, sektor, wilayah, page, pageSize): array</text>
+  <text x="112" y="998" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ daftarFilter(): array</text>
+  <text x="112" y="1020" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- susun query Q1 (berpasal) UNION ALL Q2 (tanpa pasal)</text>
+  <rect x="496" y="880" width="380" height="228" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="496" y1="920" x2="876" y2="920" stroke="#000000" stroke-width="1.4" />
+  <text x="686" y="906" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">UrlCrawler</text>
+  <text x="508" y="946" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ crawl(input): array</text>
+  <text x="508" y="968" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ lengkapiPeraturanJikaPerlu(Peraturan)</text>
+  <text x="508" y="990" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ ekstrakStatusDariTeks(teks): ?array</text>
+  <text x="508" y="1012" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ tentukanStatus(Crawler, json): string</text>
+  <text x="508" y="1034" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ bangunRingkasanStatus(json): string</text>
+  <text x="508" y="1056" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ ekstrakPasalDariTeks(teks): array</text>
+  <text x="508" y="1078" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ ekstrakPasalDariPdf(Crawler, url): array</text>
+  <text x="508" y="1100" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">- unduhUrl / ekstrakPasal / inferDariDatabaseLokal</text>
+  <rect x="892" y="880" width="380" height="152" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="892" y1="920" x2="1272" y2="920" stroke="#000000" stroke-width="1.4" />
+  <text x="1082" y="906" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">JadwalPushService</text>
+  <text x="904" y="946" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">JAM_MULAI = '08:00'</text>
+  <text x="904" y="968" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">PERAN_PENERIMA = [Pengelola, Perancang]</text>
+  <line x1="892" y1="976" x2="1272" y2="976" stroke="#000000" stroke-width="1.3" />
+  <text x="904" y="998" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ aktif(): bool</text>
+  <text x="904" y="1020" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ kirimHariIni(): array</text>
+  <rect x="1288" y="880" width="380" height="74" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="1288" y1="920" x2="1668" y2="920" stroke="#000000" stroke-width="1.4" />
+  <text x="1478" y="906" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">RecrawlService</text>
+  <text x="1300" y="946" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ jalankan(): array</text>
+  <rect x="100" y="1190" width="380" height="234" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+  <line x1="100" y1="1246" x2="480" y2="1246" stroke="#000000" stroke-width="1.4" />
+  <text x="290" y="1212" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">«helper»</text>
+  <text x="290" y="1234" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="700" fill="#000000">TeksHelper</text>
+  <text x="112" y="1272" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">IKON : array (konstanta path SVG)</text>
+  <line x1="100" y1="1280" x2="480" y2="1280" stroke="#000000" stroke-width="1.3" />
+  <text x="112" y="1302" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ ikon(nama, ukuran): HtmlString</text>
+  <text x="112" y="1324" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ parseStatusJson(raw): array</text>
+  <text x="112" y="1346" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ sorot(teks, kataKunci): HtmlString</text>
+  <text x="112" y="1368" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ keterangan(teks): HtmlString</text>
+  <text x="112" y="1390" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ tautkanPeraturan(teks): HtmlString</text>
+  <text x="112" y="1412" font-family="'Segoe UI', Arial, sans-serif" font-size="13.2" fill="#000000">+ jendelaHalaman(sekarang, total): array</text>
+  <polyline points="60,210 290,210 290,240" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="290,240 283,225 297,225" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,210 686,210 686,240" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="686,240 679,225 693,225" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,210 1082,210 1082,240" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="1082,240 1075,225 1089,225" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,210 60,470" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,470 290,470 290,496" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="290,496 283,481 297,481" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,470 686,470 686,496" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="686,496 679,481 693,481" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,470 1082,470 1082,496" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="1082,496 1075,481 1089,481" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="60,470 1478,470 1478,496" fill="none" stroke="#000000" stroke-width="1.5" />
+  <polygon points="1478,496 1471,481 1485,481" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+  <polyline points="430,780 430,880" fill="none" stroke="#000000" stroke-width="1.4" stroke-dasharray="7 6" />
+  <polyline points="424,867 430,880 436,867" fill="none" stroke="#000000" stroke-width="1.6" />
+  <polyline points="686,626 686,880" fill="none" stroke="#000000" stroke-width="1.4" stroke-dasharray="7 6" />
+  <polyline points="680,867 686,880 692,867" fill="none" stroke="#000000" stroke-width="1.6" />
+  <polyline points="1478,758 1478,880" fill="none" stroke="#000000" stroke-width="1.4" stroke-dasharray="7 6" />
+  <polyline points="1472,867 1478,880 1484,867" fill="none" stroke="#000000" stroke-width="1.6" />
+  <rect x="496" y="1168" width="1172" height="300" fill="#FFFFFF" stroke="#000000" stroke-width="1.2" />
+  <text x="512" y="1200" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">Ketergantungan dipakai (dependency) ditandai garis putus-putus dengan panah terbuka.</text>
+  <text x="512" y="1222" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">Pewarisan (extends) ditandai segitiga kosong menuju class induk Controller.</text>
+  <text x="512" y="1244" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">ApiController juga memakai SearchService, JadwalPushService, RecrawlService, dan UrlCrawler.</text>
+  <text x="512" y="1266" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">View Blade (search/*, jadwal/*, admin/*) memakai TeksHelper::ikon, sorot, dan keterangan.</text>
+  <text x="512" y="1288" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">Console Commands: KirimNotifikasiJadwal → JadwalPushService, RecrawlPeraturan → RecrawlService,</text>
+  <text x="512" y="1310" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">BuatKunciVapid → VAPID::createVapidKeys(). Middleware LoadUser (bagi $user) dan CheckRole</text>
+  <text x="512" y="1332" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">(role:staff, role:pengelola) melindungi rute di routes/web.php. Model: Peraturan, Pasal, Pengguna,</text>
+  <text x="512" y="1354" font-family="'Segoe UI', Arial, sans-serif" font-size="12.6" fill="#000000">JadwalRapat, PushSubscription. Konfigurasi terpusat: config/p3h.php dan config/webpush.php.</text>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="632" viewBox="0 0 760 632">
+  <rect x="0" y="0" width="760" height="632" fill="#FFFFFF" />
+  <rect x="24" y="20" width="712" height="592" fill="#FFFFFF" stroke="#000000" stroke-width="1.4" />
+  <line x1="24" y1="54" x2="736" y2="54" stroke="#000000" stroke-width="1.4" />
+  <line x1="380" y1="20" x2="380" y2="612" stroke="#000000" stroke-width="1.3" />
+
+  <text x="202" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Pengelola / Admin</text>
+  <text x="558" y="42" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#000000">Sistem</text>
+
+  <g id="edges">
+    <polyline points="202.0,107.0 202.0,137.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,137 197,129 207,129" fill="#000000" />
+<polyline points="202.0,193.0 202.0,231.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,231 197,223 207,223" fill="#000000" />
+<polyline points="202.0,299.0 202.0,357.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="202,357 197,349 207,349" fill="#000000" />
+<rect x="204" y="308" width="48" height="16" fill="#FFFFFF" />
+<text x="228" y="320" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#000000">EDIT</text>
+<polyline points="321.5,385.0 457.5,385.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="457.5,385 449.5,380 449.5,390" fill="#000000" />
+<polyline points="270.0,265.0 461.0,265.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="461,265 453,260 453,270" fill="#000000" />
+<rect x="321" y="240" width="48" height="16" fill="#FFFFFF" />
+<text x="345" y="252" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#000000">HAPUS</text>
+<polyline points="655.0,265.0 705.0,265.0 705.0,490.0 666.0,490.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="666,490 674,485 674,495" fill="#000000" />
+<polyline points="558.0,413.0 558.0,462.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,462 553,454 563,454" fill="#000000" />
+<polyline points="558.0,518.0 558.0,558.0" fill="none" stroke="#000000" stroke-width="1.35" />
+<polygon points="558,558 553,550 563,550" fill="#000000" />
+
+  </g>
+  <g id="nodes">
+    <circle cx="202" cy="90" r="16" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+<rect x="97.5" y="137" width="209" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="161" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Memilih item hasil yang</text>
+<text x="202" y="177" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">memiliki pasal_id</text>
+<polygon points="202,231 270,265 202,299 134,265" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" />
+<text x="202" y="261.5" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#000000">Pilih Aksi</text>
+<text x="202" y="276.5" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#000000">Pasal?</text>
+<rect x="82.5" y="357" width="239" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="202" y="381" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Mengubah nomor_pasal,</text>
+<text x="202" y="397" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">nomor_ayat, atau teks_pasal</text>
+<rect x="457.5" y="357" width="201" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="381" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Memperbarui baris pada</text>
+<text x="558" y="397" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">tabel pasal</text>
+<rect x="461" y="237" width="194" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="261" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menghapus baris pasal</text>
+<text x="558" y="277" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">dari tabel pasal</text>
+<rect x="450" y="462" width="216" height="56" rx="10" ry="10" fill="#FFFFFF" stroke="#000000" stroke-width="1.7" />
+<text x="558" y="486" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">Menyegarkan daftar hasil</text>
+<text x="558" y="502" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#000000">pencarian</text>
+<circle cx="558" cy="575" r="16" fill="#000000" stroke="#000000" stroke-width="1.8" />
+
+  </g>
+</svg>

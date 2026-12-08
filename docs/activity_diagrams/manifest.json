@@ -1,0 +1,57 @@
+[
+  {
+    "filename": "act_01_mode_tamu.svg",
+    "width": 760,
+    "height": 512
+  },
+  {
+    "filename": "act_02_pencarian_pasal.svg",
+    "width": 760,
+    "height": 612
+  },
+  {
+    "filename": "act_03_detil_status_dokumen.svg",
+    "width": 760,
+    "height": 612
+  },
+  {
+    "filename": "act_04_login_logout.svg",
+    "width": 760,
+    "height": 612
+  },
+  {
+    "filename": "act_05_lihat_jadwal.svg",
+    "width": 760,
+    "height": 602
+  },
+  {
+    "filename": "act_06_kelola_jadwal.svg",
+    "width": 760,
+    "height": 642
+  },
+  {
+    "filename": "act_07_tambah_peraturan.svg",
+    "width": 760,
+    "height": 632
+  },
+  {
+    "filename": "act_08_edit_peraturan.svg",
+    "width": 760,
+    "height": 602
+  },
+  {
+    "filename": "act_09_hapus_peraturan.svg",
+    "width": 760,
+    "height": 532
+  },
+  {
+    "filename": "act_10_kelola_pasal.svg",
+    "width": 760,
+    "height": 632
+  },
+  {
+    "filename": "act_11_kelola_akun.svg",
+    "width": 760,
+    "height": 632
+  }
+]
