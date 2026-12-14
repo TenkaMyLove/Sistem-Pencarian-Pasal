@@ -43,6 +43,8 @@ Route::middleware('role:pengelola')->group(function () {
 
     Route::get('/tambah-peraturan', [TambahPeraturanController::class, 'form']);
     Route::post('/tambah-peraturan', [TambahPeraturanController::class, 'simpan']);
+    Route::post('/tambah-peraturan/{peraturan}/pasal', [TambahPeraturanController::class, 'lengkapiPasal'])
+        ->name('peraturan.lengkapi-pasal');
 
     Route::get('/kelola-akun', [AdminController::class, 'index']);
     Route::post('/kelola-akun', [AdminController::class, 'resetKataSandi']);

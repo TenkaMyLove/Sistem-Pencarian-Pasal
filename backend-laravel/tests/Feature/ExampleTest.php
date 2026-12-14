@@ -101,7 +101,12 @@ class ExampleTest extends TestCase
         // Pengelola boleh membuka jadwal, tambah peraturan, dan kelola akun (reset kata sandi)
         $sesiPengelola = ['user' => ['id' => 1, 'username' => 'Pengelola', 'peran' => 'Pengelola']];
         $this->withSession($sesiPengelola)->get('/jadwal')->assertOk()->assertSee('Agenda Rapat Harmonisasi');
-        $this->withSession($sesiPengelola)->get('/tambah-peraturan')->assertOk()->assertSee('Tambah Peraturan via Tautan');
+        $this->withSession($sesiPengelola)->get('/tambah-peraturan')->assertOk()
+            ->assertSee('Metadata Peraturan')
+            ->assertDontSee('Tambah Peraturan via Tautan')
+            ->assertDontSee('Indeks peraturan dan pasal baru')
+            ->assertDontSee('Ketentuan Pengisian')
+            ->assertDontSee('id="hasil-peraturan"', false);
         $this->withSession($sesiPengelola)->get('/kelola-akun')->assertOk()->assertSee('Kelola Akun Pengguna');
 
         // Perancang boleh membuka jadwal, tetapi ditolak di tambah peraturan & kelola akun
@@ -119,11 +124,115 @@ class ExampleTest extends TestCase
             'jenis_peraturan' => 'Perda',
             'wilayah' => 'Kabupaten Hulu Sungai Tengah',
             'sektor' => 'Sosial dan Kesejahteraan',
+            'teks_pasal_manual' => 'Teks manual & catatan',
         ])->assertBadRequest()
             ->assertSee('URL peraturan wajib diisi.')
+            ->assertSee('Teks manual & catatan')
+            ->assertDontSee('id="hasil-peraturan"', false)
             ->assertSee('value="Perda" selected', false)
             ->assertSee('value="Kabupaten Hulu Sungai Tengah" selected', false)
             ->assertSee('value="Sosial dan Kesejahteraan" selected', false);
+    }
+
+    public function test_dialog_hasil_menampilkan_judul_dan_jumlah_pasal_sekali_setelah_disimpan(): void
+    {
+        Http::fake(['*' => Http::response('<html><body></body></html>')]);
+        $this->withSession(['user' => ['id' => 1, 'username' => 'Pengelola', 'peran' => 'Pengelola']]);
+        $judul = 'Peraturan Uji & Tata Ruang <contoh>';
+
+        $this->post('/tambah-peraturan', [
+            'url' => 'https://example.org/peraturan/42',
+            'jenis_peraturan' => 'UU', 'nomor' => '42', 'tahun' => 2025,
+            'judul' => $judul,
+            'teks_pasal_manual' => "Pasal 1\nKetentuan umum dalam peraturan daerah ini.\nPasal 2\nPemerintah daerah menyusun rencana tata ruang.",
+        ])->assertRedirect('/tambah-peraturan');
+
+        $this->get('/tambah-peraturan')->assertOk()
+            ->assertSee('<dialog id="hasil-peraturan"', false)
+            ->assertSee('Peraturan tersimpan')
+            ->assertSee($judul)->assertDontSee('<contoh>', false)
+            ->assertSee('2 pasal')
+            ->assertSee('/pencarian?q='.rawurlencode($judul), false)
+            ->assertSee('Tambah lagi')->assertDontSee('Lengkapi pasal');
+        $this->get('/tambah-peraturan')->assertOk()->assertDontSee('Peraturan tersimpan');
+        $this->assertSame(2, Peraturan::where('judul', $judul)->sole()->pasal()->count());
+    }
+
+    public function test_pengelola_melengkapi_pasal_dari_dialog_tanpa_menggandakan_peraturan_atau_menghapus_abstrak(): void
+    {
+        Http::fake(['*' => Http::response('<div class="card-body">MATERI POKOK PERATURAN Ringkasan mengenai pengelolaan lingkungan hidup daerah.</div>')]);
+        $this->withSession(['user' => ['id' => 1, 'username' => 'Pengelola', 'peran' => 'Pengelola']]);
+        $this->post('/tambah-peraturan', [
+            'url' => 'https://example.org/peraturan/45',
+            'jenis_peraturan' => 'UU', 'nomor' => '45', 'tahun' => 2025,
+            'judul' => 'Peraturan lingkungan hidup',
+        ])->assertRedirect('/tambah-peraturan');
+        $peraturan = Peraturan::where('nomor', '45')->sole();
+        $url = "/tambah-peraturan/{$peraturan->id}/pasal";
+
+        $this->get('/tambah-peraturan')->assertOk()
+            ->assertSee('Isi pasal belum terbaca')->assertSee('Lengkapi pasal')
+            ->assertSee($url, false);
+        $this->post($url, ['teks_pasal_manual' => 'Teks tanpa nomor pasal'])
+            ->assertUnprocessable()->assertSee('Teks tanpa nomor pasal')->assertSee('baris tersendiri');
+        $this->post($url, ['teks_pasal_manual' => "Pasal 1\nWilayah pengelolaan meliputi seluruh kabupaten."])
+            ->assertRedirect('/tambah-peraturan');
+        $this->get('/tambah-peraturan')->assertOk()->assertSee('1 pasal')->assertDontSee('Lengkapi pasal');
+        $this->post($url, ['teks_pasal_manual' => "Pasal 2\nPengiriman ulang tidak boleh mengganti pasal yang ada."])
+            ->assertRedirect('/tambah-peraturan');
+
+        $this->assertSame(1, Peraturan::where('nomor', '45')->count());
+        $this->assertSame(['Materi Pokok', 'Pasal 1'], $peraturan->pasal()->orderBy('id')->pluck('nomor_pasal')->all());
+    }
+
+    public function test_hanya_pengelola_dapat_melengkapi_pasal(): void
+    {
+        $peraturan = Peraturan::firstOrFail();
+        $peraturan->pasal()->delete();
+        $url = "/tambah-peraturan/{$peraturan->id}/pasal";
+        $data = ['teks_pasal_manual' => "Pasal 1\nWilayah pengelolaan meliputi seluruh kabupaten."];
+
+        $this->post($url, $data)->assertRedirect('/login');
+        $this->withSession(['user' => ['id' => 2, 'username' => 'Perancang', 'peran' => 'Perancang']])
+            ->post($url, $data)->assertForbidden();
+        $this->assertFalse($peraturan->pasal()->exists());
+    }
+
+    public function test_teks_manual_yang_belum_terbaca_bisa_diperbaiki_tanpa_mengisi_ulang_metadata(): void
+    {
+        Http::fake(['*' => Http::response('Halaman tanpa teks pasal')]);
+        $this->withSession(['user' => ['id' => 1, 'username' => 'Pengelola', 'peran' => 'Pengelola']]);
+        $teks = 'Teks tanpa format </textarea><contoh>';
+        $response = $this->post('/tambah-peraturan', [
+            'url' => 'https://example.org/peraturan/46',
+            'jenis_peraturan' => 'UU', 'nomor' => '46', 'tahun' => 2025,
+            'judul' => 'Peraturan baru', 'teks_pasal_manual' => $teks,
+        ]);
+
+        $peraturan = Peraturan::where('nomor', '46')->sole();
+        $response->assertUnprocessable()
+            ->assertSee('baris tersendiri')
+            ->assertSee($teks)->assertDontSee($teks, false)
+            ->assertSee("/tambah-peraturan/{$peraturan->id}/pasal", false);
+        $this->assertFalse($peraturan->pasal()->exists());
+    }
+
+    public function test_kegagalan_penyimpanan_mempertahankan_form_tanpa_menampilkan_pesan_database(): void
+    {
+        $this->mock(UrlCrawler::class)->shouldReceive('crawl')->once()
+            ->andReturn(['ok' => false, 'error' => 'SQLSTATE detail internal']);
+        $this->withSession(['user' => ['id' => 1, 'username' => 'Pengelola', 'peran' => 'Pengelola']]);
+
+        $this->post('/tambah-peraturan', [
+            'url' => 'https://example.org/peraturan/47',
+            'jenis_peraturan' => 'UU', 'nomor' => '47', 'tahun' => 2025,
+            'teks_pasal_manual' => 'Simpan teks ini jika gagal.',
+        ])->assertStatus(500)
+            ->assertSee('Peraturan belum tersimpan')
+            ->assertSee('https://example.org/peraturan/47')
+            ->assertSee('Simpan teks ini jika gagal.')
+            ->assertDontSee('SQLSTATE')
+            ->assertDontSee('id="hasil-peraturan"', false);
     }
 
     public function test_pengelola_mengonfirmasi_penghapusan_peraturan_beserta_pasalnya(): void
