@@ -131,10 +131,11 @@ class UrlCrawler
         $statusPeraturan = 'berlaku';
         $crawler = null;
 
-        // 1. Unduh halaman (mendukung CRAWLER_PROXY_URL ber-IP Indonesia untuk server cloud luar negeri)
-        $html = $this->unduhUrl($url, 30);
+        // Salinan pengguna adalah sumber utama. URL tetap disimpan sebagai tautan dokumen.
+        $salinan = $teksManual !== '' ? $this->bacaSalinan($teksManual) : null;
+        $html = $salinan === null ? $this->unduhUrl($url, 30) : '';
 
-        // Jika unduhan gagal namun pengguna menempel kode HTML halaman sumber ke kolom teks manual
+        // HTML yang ditempel juga diproses tanpa membuka tautan atau mengunduh PDF.
         if ($html === '' && $teksManual !== '' && preg_match('/<(?:html|body|div|ol|li|meta)\b/i', $teksManual)) {
             $html = $teksManual;
         }
@@ -157,18 +158,13 @@ class UrlCrawler
             }
         }
 
-        // Cadangan 1: pengguna menempel teks manual pada form (pasal & blok STATUS PERATURAN)
-        if ($teksManual !== '') {
-            if (count($parsedPasal) === 0) {
-                $parsedPasal = $this->ekstrakPasalDariTeks($teksManual);
+        if ($salinan !== null) {
+            if ($manualJudul === '' && $salinan['judul'] !== '') {
+                $finalJudul = $salinan['judul'];
             }
-            if (empty($statusJson)) {
-                $statusDariTeks = $this->ekstrakStatusDariTeks($teksManual);
-                if ($statusDariTeks !== null) {
-                    $statusJson = $statusDariTeks['json'];
-                    $statusDetail = $statusDariTeks['ringkasan'];
-                }
-            }
+            $parsedPasal = $parsedPasal ?: $salinan['pasal'];
+            $statusJson = $statusJson ?: $salinan['relasi'];
+            $teksManual = $salinan['teks'];
         }
 
         // Cadangan 2: deteksi relasi timbal-balik & tidak langsung dari database lokal + katalog BPK
@@ -187,12 +183,12 @@ class UrlCrawler
             $statusDetail = $this->bangunRingkasanStatus($statusJson);
         }
 
-        $statusPeraturan = $this->tentukanStatus($crawler, $statusJson);
+        $statusPeraturan = ($salinan['dicabut'] ?? false) ? 'dicabut' : $this->tentukanStatus($crawler, $statusJson);
 
         // Materi Pokok / Abstrak resmi BPK: selalu disimpan bila ada (di urutan pertama).
         $materiPokok = $crawler !== null ? $this->ekstrakAbstrakBpk($crawler) : [];
-        if (count($materiPokok) === 0 && $teksManual !== '') {
-            $materiPokok = $this->ekstrakMateriPokokDariTeks($teksManual);
+        if (count($materiPokok) === 0 && $salinan !== null) {
+            $materiPokok = $salinan['materi'];
         }
         if (count($materiPokok) === 0 && $hasilLokal['materi_pokok'] !== '') {
             $materiPokok = [[
@@ -205,7 +201,7 @@ class UrlCrawler
         // Cadangan 4: unduh berkas PDF resmi dari halaman BPK dan ekstrak pasalnya.
         // Jika PDF berupa hasil pindaian (lapisan teks OCR BPK penuh salah baca) DAN Materi Pokok tersedia,
         // pasal hasil PDF dilewati supaya pencarian tidak berisi teks berantakan.
-        if (count($parsedPasal) === 0 && $crawler !== null) {
+        if (count($parsedPasal) === 0 && $crawler !== null && $salinan === null) {
             $dariPdf = $this->ekstrakPasalDariPdf($crawler, $url);
             if (count($materiPokok) > 0 && $this->skorTeksBerantakan($dariPdf) >= self::AMBANG_TEKS_BERANTAKAN) {
                 $dariPdf = [];
@@ -219,11 +215,21 @@ class UrlCrawler
 
         // 3. Simpan ke database (perbarui baris lama jika peraturan yang sama sebelumnya gagal terambil sempurna dari cloud)
         try {
-            $peraturan = DB::transaction(function () use ($input, $finalJudul, $statusPeraturan, $statusDetail, $statusJson, $statusTautan, $url, $parsedPasal) {
+            $peraturan = DB::transaction(function () use ($input, $finalJudul, $statusPeraturan, $statusDetail, $statusJson, $statusTautan, $url, $parsedPasal, $salinan) {
                 $existing = Peraturan::where('jenis_peraturan', $input['jenis_peraturan'])
                     ->where('nomor', $input['nomor'])
                     ->where('tahun', (int) $input['tahun'])
+                    ->when($salinan !== null, fn ($query) => $query
+                        ->where('url_dokumen_asli', $url)
+                        ->where('wilayah', $input['wilayah'] ?? 'Nasional')
+                        ->lockForUpdate())
                     ->first();
+
+                if ($existing && $salinan !== null) {
+                    $this->simpanSalinan($existing, $salinan);
+
+                    return $existing;
+                }
 
                 if ($existing && (empty($existing->status_detail_json) || str_starts_with(trim((string) $existing->judul), 'http'))) {
                     $existing->update([
@@ -296,12 +302,88 @@ class UrlCrawler
 
         return [
             'ok' => true,
-            'judul' => $finalJudul,
+            'judul' => $peraturan->judul,
+            'teks_dikenali' => ($salinan['dikenali'] ?? false) || $crawler !== null,
             'status_tautan' => $statusTautan,
             'pasal_count' => count($parsedPasal),
             'peraturan_id' => $peraturan->id,
             'parsedPasal' => $parsedPasal,
         ];
+    }
+
+    /** Salinan Ctrl+A halaman detail JDIH sering hanya berisi metadata, abstrak, dan relasi. */
+    private function bacaSalinan(string $teks): array
+    {
+        $teks = str_replace(["\r\n", "\r", "\u{00A0}", "\u{202F}"], ["\n", "\n", ' ', ' '], $teks);
+        $teks = (string) preg_replace('/^\h+|\h+$/mu', '', $teks);
+        $teks = preg_split('/^(?:TENTANG DATABASE PERATURAN|KONTAK|SITEMAP|DISCLAIMER)$/imu', $teks, 2)[0];
+        $halaman = preg_match('/^(?:(?:METADATA|DETAIL|STATUS|MATERI POKOK|FILE-FILE) PERATURAN|UJI MATERI)\h*:?$/imu', $teks);
+
+        $judul = '';
+        if (preg_match('/^Judul(?: Peraturan)?(?:\h*:\s*|\h+|\n+)([^\n]{6,})/imu', $teks, $m)) {
+            $judul = $this->rapikanJudulBpk($m[1]);
+        }
+
+        // Rujukan pasal di bawah STATUS PERATURAN adalah keterangan relasi, bukan isi pasal.
+        $bagian = preg_split('/^STATUS\h+PERATURAN\h*:?$/imu', $teks, 2);
+        $relasi = $this->ekstrakStatusDariTeks($bagian[1] ?? $teks)['json'] ?? [];
+        $teks = $bagian[0];
+        $materi = $this->ekstrakMateriPokokDariTeks($teks);
+        $dicabut = (bool) preg_match('/^Status\s*:?\s*(?:Tidak Berlaku|Dicabut)$/imu', $teks);
+        $pasal = $this->ekstrakPasalDariTeks($teks);
+
+        return [
+            'teks' => $teks,
+            'judul' => $judul,
+            'materi' => $materi,
+            'relasi' => $relasi,
+            'dicabut' => $dicabut,
+            'pasal' => $pasal,
+            'dikenali' => $halaman || $judul !== '' || $materi || $relasi || $pasal,
+        ];
+    }
+
+    public function lengkapiDariTeks(Peraturan $peraturan, string $teks): bool
+    {
+        $salinan = $this->bacaSalinan($teks);
+        if (! $salinan['dikenali']) {
+            return false;
+        }
+
+        DB::transaction(function () use ($peraturan, $salinan): void {
+            $this->simpanSalinan(Peraturan::lockForUpdate()->findOrFail($peraturan->id), $salinan);
+        });
+
+        return true;
+    }
+
+    /** Pengiriman ulang melengkapi entri yang sama tanpa menghapus pasal yang sudah diindeks. */
+    private function simpanSalinan(Peraturan $peraturan, array $salinan): void
+    {
+        if ($salinan['judul'] !== '' && (str_starts_with($peraturan->judul, 'http')
+            || $peraturan->judul === $this->formatJudulLengkap($peraturan->jenis_peraturan, $peraturan->nomor, $peraturan->tahun, $peraturan->wilayah))) {
+            $peraturan->judul = $salinan['judul'];
+        }
+        if ($salinan['relasi']) {
+            $relasi = $this->gabungStatusJson($peraturan->status_detail_json ?? [], $salinan['relasi']);
+            $peraturan->status_detail_json = $relasi;
+            $peraturan->status_detail = $this->bangunRingkasanStatus($relasi);
+            if ($peraturan->status !== 'dicabut') {
+                $peraturan->status = $this->tentukanStatus(null, $relasi);
+            }
+        }
+        if ($salinan['dicabut']) {
+            $peraturan->status = 'dicabut';
+        }
+        if ($peraturan->isDirty()) {
+            $peraturan->save();
+        }
+        if ($salinan['materi']) {
+            $peraturan->pasal()->updateOrCreate(['nomor_pasal' => 'Materi Pokok'], $salinan['materi'][0]);
+        }
+        if ($salinan['pasal'] && ! $peraturan->pasalBernomor()->exists()) {
+            $peraturan->pasal()->createMany($salinan['pasal']);
+        }
     }
 
     /**
@@ -414,6 +496,7 @@ class UrlCrawler
                     if ($res->successful() && $res->body() !== '') {
                         return $res->body();
                     }
+
                     continue;
                 }
 
@@ -449,15 +532,19 @@ class UrlCrawler
     // Judul
     // ------------------------------------------------------------------
 
+    private function rapikanJudulBpk(string $judul): string
+    {
+        $bersih = preg_replace('/\s*\((?:UU|PP|Perpres|Permen|Permendagri|Permenkumham|Perda|Pergub|Perbup|Perwal|Inpres|Keppres|Kepmen|SE|Perppu)\)\s*/iu', ' ', $judul);
+
+        return rtrim($this->rapikan((string) $bersih), '.');
+    }
+
     private function ekstrakJudul(Crawler $c, string $fallback): string
     {
         // 1. Cek baris metadata "Judul" pada halaman JDIH BPK
         $judulMetadata = $this->ambilMetadataBpk($c, 'Judul');
         if ($judulMetadata !== '' && mb_strlen($judulMetadata) > 5) {
-            // Rapikan singkatan berulang seperti "Peraturan Pemerintah (PP) Nomor" -> "Peraturan Pemerintah Nomor"
-            $bersih = preg_replace('/\s*\((?:UU|PP|Perpres|Permen|Permendagri|Permenkumham|Perda|Pergub|Perbup|Perwal|Inpres|Keppres|Kepmen|SE|Perppu)\)\s*/iu', ' ', $judulMetadata);
-
-            return rtrim($this->rapikan((string) $bersih), '.');
+            return $this->rapikanJudulBpk($judulMetadata);
         }
 
         // 2. Cek og:title
@@ -664,6 +751,7 @@ class UrlCrawler
                                 $inverseKey => [$entriBalik],
                             ]);
                         }
+
                         continue;
                     }
 
@@ -720,7 +808,7 @@ class UrlCrawler
         }
 
         $polaLabel = '/^\s*(?:[0-9]+\.\s*)?(Dicabut\s+sebagian\s+dengan|Dicabut\s+dengan|Dicabut\s+sebagian|Dicabut|Diubah\s+sebagian\s+dengan|Diubah\s+dengan|Diubah\s+sebagian|Diubah|Mencabut\s+sebagian\s+dengan|Mencabut\s+sebagian|Mencabut|Mengubah\s+sebagian|Mengubah|Ditetapkan\s+dengan|Ditetapkan|Menetapkan)\s*:?\s*(.*)$/iu';
-        $polaBerhenti = '/^\s*(MATERI\s+POKOK\s+PERATURAN|ABSTRAK\s+PERATURAN|DETAIL\s+PERATURAN|FILE\s*\-\s*FILE\s+PERATURAN|Pasal\s+\d+\b|BAB\s+[IVXLCDM]+\b)/iu';
+        $polaBerhenti = '/^\s*((?:MATERI\s+POKOK|ABSTRAK|METADATA|DETAIL|FILE\s*-\s*FILE)\s+PERATURAN|Pasal\s+\d+[A-Z]?$|BAB\s+[IVXLCDM]+\b)/iu';
         $polaReg = '/^((?:UU|PP|Perpres|Permen|Permendagri|Permenkumham|Perda|Pergub|Perbup|Perwal|Perppu|Perpu|Inpres|Keppres|Kepmen)[^0-9\n]*?(?:No\.?|Nomor)\s*\d+\s+Tahun\s+\d{4})(?:\s+tentang\s+(.+))?$/iu';
 
         $hasil = [];
@@ -736,6 +824,7 @@ class UrlCrawler
             if (preg_match($polaBerhenti, $baris)) {
                 $kunciAktif = null;
                 $indexAktif = null;
+
                 continue;
             }
 
@@ -752,6 +841,7 @@ class UrlCrawler
                         $indexAktif = count($hasil[$kunciAktif]) - 1;
                     }
                 }
+
                 continue;
             }
 
@@ -787,16 +877,26 @@ class UrlCrawler
 
     private function uraiBarisItemStatus(string $teks, string $polaReg): ?array
     {
+        // Beberapa editor mempertahankan tautan rujukan sebagai Markdown saat menyalin.
+        $url = '';
+        if (preg_match('~^\[([^\]]+)\]\((https://peraturan\.bpk\.go\.id/Details/[^)\s]+)\)(.*)$~iu', $teks, $link)) {
+            $teks = $link[1].$link[3];
+            $url = $link[2];
+        }
         if (! preg_match($polaReg, $teks, $m)) {
             return null;
         }
 
         $label = $this->rapikan($m[1]);
         $tentang = $this->rapikan($m[2] ?? '');
+        $keterangan = '';
+        if (preg_match('/^(.+?)\s+(Pasal\s+\d+[A-Z]?\s+(?:sampai dengan|s\.d\.|ayat)\b.*)$/iu', $tentang, $bagian)) {
+            $tentang = $bagian[1];
+            $keterangan = $bagian[2];
+        }
         $judul = $tentang !== '' ? "{$label} tentang {$tentang}" : $label;
 
-        $url = '';
-        if (preg_match('/^(UU|PP|Perpres|Permen|Permendagri|Permenkumham|Perda|Pergub|Perbup|Perwal|Perppu|Perpu|Inpres|Keppres|Kepmen)\b.*?(?:No\.?|Nomor)\s*0*(\d+)\s+Tahun\s+(\d{4})$/iu', $label, $mKode)) {
+        if ($url === '' && preg_match('/^(UU|PP|Perpres|Permen|Permendagri|Permenkumham|Perda|Pergub|Perbup|Perwal|Perppu|Perpu|Inpres|Keppres|Kepmen)\b.*?(?:No\.?|Nomor)\s*0*(\d+)\s+Tahun\s+(\d{4})$/iu', $label, $mKode)) {
             $jenisCari = strtoupper($mKode[1]) === 'PERPU' ? 'Perppu' : $mKode[1];
             try {
                 $lokal = Peraturan::whereRaw('LOWER(jenis_peraturan) = ?', [strtolower($jenisCari)])
@@ -814,12 +914,13 @@ class UrlCrawler
             'label' => $label,
             'judul' => $judul,
             'url' => $url,
+            ...($keterangan !== '' ? ['keterangan' => $keterangan] : []),
         ];
     }
 
     private function ekstrakMateriPokokDariTeks(string $teks): array
     {
-        if (preg_match('/MATERI\s+POKOK\s+PERATURAN\s*(?:Abstrak)?\s*(.+?)(?:CATATAN\s*:|STATUS\s+PERATURAN|FILE\s*\-\s*FILE|Pasal\s+1\b|$)/isu', $teks, $m)) {
+        if (preg_match('/MATERI\s+POKOK\s+PERATURAN\s*(?:Abstrak)?\s*(.*?)(?:CATATAN\s*:|(?:METADATA|DETAIL|STATUS)\s+PERATURAN|UJI\s+MATERI|FILE\s*-\s*FILE|\nPasal\s+1\h*\n|$)/isu', $teks, $m)) {
             $bersih = $this->rapikan($m[1]);
             if (mb_strlen($bersih) > 30) {
                 return [[
@@ -1219,6 +1320,7 @@ class UrlCrawler
                 if (preg_match('/^(PENJELASAN(\s+ATAS)?|LAMPIRAN\b)/iu', $line)) {
                     break;
                 }
+
                 continue;
             }
 
@@ -1232,6 +1334,7 @@ class UrlCrawler
                 $simpan();
                 $pasalSaatIni = '';
                 $baris = [];
+
                 continue;
             }
 

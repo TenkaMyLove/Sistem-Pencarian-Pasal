@@ -58,6 +58,7 @@
                                 @php
                                     $url = $item['url'] ?? '';
                                     $judul = ($item['judul'] ?? '') ?: ($item['label'] ?? '');
+                                    $keterangan = trim(\Illuminate\Support\Str::before($item['keterangan'] ?? '', 'TENTANG DATABASE PERATURAN'));
                                 @endphp
                                 <div class="rel-item">
                                     <div style="min-width: 0;">
@@ -71,8 +72,8 @@
                                                 <span>{{ $judul ?: '-' }}</span>
                                             @endif
                                         </div>
-                                        @if (! empty($item['keterangan']))
-                                            <div class="rel-note">{!! TeksHelper::keterangan($item['keterangan']) !!}</div>
+                                        @if ($keterangan !== '')
+                                            <div class="rel-note">{!! TeksHelper::keterangan($keterangan) !!}</div>
                                         @endif
                                     </div>
                                 </div>

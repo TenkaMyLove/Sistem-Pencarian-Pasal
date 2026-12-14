@@ -19,22 +19,23 @@
             {!! TeksHelper::ikon('find_in_page', 18) !!}
             @if ($jumlahPasal > 0)
                 <p><strong>{{ $jumlahPasal }} pasal</strong> ditemukan dan siap dicari.</p>
+            @elseif ($adaMateri ?? false)
+                <p><strong>Materi pokok tersimpan.</strong> Peraturan ini bisa dicari lewat judul dan materi pokok.</p>
             @else
-                <p><strong>Isi pasal belum terbaca.</strong> Peraturan ini bisa dicari berdasarkan judul.</p>
+                <p>Peraturan ini bisa dicari berdasarkan judul. Teks per pasal dapat ditambahkan nanti.</p>
             @endif
         </div>
         <div class="form-actions">
             @if ($jumlahPasal > 0)
                 <button type="button" class="btn" id="hasil-tambah">Tambah lagi</button>
-            @endif
-            <a href="/pencarian?q={{ rawurlencode($hasil->judul) }}" @class(['btn', 'btn-primary' => $jumlahPasal > 0])>
-                {!! TeksHelper::ikon('search', 17) !!} Lihat di pencarian
-            </a>
-            @if ($jumlahPasal === 0)
-                <button type="button" id="hasil-lengkapi" class="btn btn-primary" aria-controls="hasil-form">
+            @else
+                <button type="button" id="hasil-lengkapi" class="btn" aria-controls="hasil-form">
                     {!! TeksHelper::ikon('edit', 17) !!} Lengkapi pasal
                 </button>
             @endif
+            <a href="/pencarian?q={{ rawurlencode($hasil->judul) }}" class="btn btn-primary">
+                {!! TeksHelper::ikon('search', 17) !!} Lihat di pencarian
+            </a>
         </div>
     </div>
     @if ($jumlahPasal === 0)
@@ -43,7 +44,7 @@
             <div class="field">
                 <label for="hasil-teks">Teks isi peraturan</label>
                 <textarea id="hasil-teks" name="teks_pasal_manual" class="textarea textarea-mono" rows="7"
-                    placeholder="Pasal 1&#10;Isi pasal pertama…&#10;&#10;Pasal 2&#10;Isi pasal kedua…"
+                    placeholder="Tempel seluruh halaman detail JDIH atau teks lengkap pasal."
                     @isset($errorPasal) aria-invalid="true" aria-describedby="hasil-error" autofocus @endisset
                     required>{{ $teksManual ?? '' }}</textarea>
                 @isset($errorPasal)

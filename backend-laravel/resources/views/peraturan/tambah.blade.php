@@ -96,7 +96,7 @@
                     name="teks_pasal_manual"
                     class="textarea textarea-mono"
                     rows="10"
-                    placeholder="Tempel teks lengkap peraturan.&#10;Baris 'Pasal N' akan dideteksi dan diekstrak otomatis."
+                    placeholder="Tempel seluruh halaman detail JDIH (Ctrl+A, Ctrl+C, lalu Ctrl+V di sini) atau teks lengkap pasal."
                 >{{ $v['teks_pasal_manual'] ?? '' }}</textarea>
             </div>
 

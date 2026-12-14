@@ -9,7 +9,6 @@ use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use Illuminate\Support\Facades\DB;
 use Throwable;
 
 /** Tambah Peraturan via URL (Khusus Pengelola). */
@@ -30,6 +29,7 @@ class TambahPeraturanController extends Controller
         return [
             'hasil' => $peraturan,
             'jumlahPasal' => $peraturan?->pasalBernomor()->count() ?? 0,
+            'adaMateri' => $peraturan?->pasal()->where('nomor_pasal', 'Materi Pokok')->exists() ?? false,
             'formValues' => $peraturan?->only(['jenis_peraturan', 'tahun', 'wilayah', 'sektor']) ?? [],
         ];
     }
@@ -85,7 +85,7 @@ class TambahPeraturanController extends Controller
             ], 500);
         }
 
-        if ($teksManual !== '' && ! collect($result['parsedPasal'])->contains('nomor_pasal', '!=', 'Materi Pokok')) {
+        if ($teksManual !== '' && ! $result['teks_dikenali']) {
             return $this->teksBelumTerbaca(Peraturan::findOrFail($result['peraturan_id']), $teksManual);
         }
 
@@ -97,19 +97,10 @@ class TambahPeraturanController extends Controller
     public function lengkapiPasal(Request $request, Peraturan $peraturan): RedirectResponse|Response
     {
         $teks = trim((string) $request->input('teks_pasal_manual'));
-        $pasal = $this->crawler->ekstrakPasalDariTeks($teks);
-
-        if ($pasal === []) {
-            return $this->teksBelumTerbaca($peraturan, $teks);
-        }
-
         try {
-            DB::transaction(function () use ($peraturan, $pasal): void {
-                $terkunci = Peraturan::lockForUpdate()->findOrFail($peraturan->id);
-                if (! $terkunci->pasalBernomor()->exists()) {
-                    $terkunci->pasal()->createMany($pasal);
-                }
-            });
+            if (! $this->crawler->lengkapiDariTeks($peraturan, $teks)) {
+                return $this->teksBelumTerbaca($peraturan, $teks);
+            }
         } catch (QueryException $e) {
             report($e);
 
@@ -128,7 +119,7 @@ class TambahPeraturanController extends Controller
     {
         return response()->view('peraturan.tambah', $this->hasil($peraturan) + [
             'teksManual' => $teks,
-            'errorPasal' => 'Pasal belum terbaca. Tulis “Pasal 1” pada baris tersendiri, lalu isi pasalnya di baris berikutnya.',
+            'errorPasal' => 'Teks belum dikenali. Salin seluruh halaman detail JDIH atau tempel isi pasal dengan nomor pasal di baris tersendiri.',
         ], 422);
     }
 }

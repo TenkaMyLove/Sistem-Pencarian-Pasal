@@ -171,7 +171,7 @@ class ExampleTest extends TestCase
         $url = "/tambah-peraturan/{$peraturan->id}/pasal";
 
         $this->get('/tambah-peraturan')->assertOk()
-            ->assertSee('Isi pasal belum terbaca')->assertSee('Lengkapi pasal')
+            ->assertSee('Materi pokok tersimpan')->assertSee('Lengkapi pasal')
             ->assertSee($url, false);
         $this->post($url, ['teks_pasal_manual' => 'Teks tanpa nomor pasal'])
             ->assertUnprocessable()->assertSee('Teks tanpa nomor pasal')->assertSee('baris tersendiri');

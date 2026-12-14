@@ -55,6 +55,10 @@
                 @php
                     $json = TeksHelper::parseStatusJson($item->status_detail_json ?? null);
                     $namaPeraturan = "{$item->jenis_peraturan} Nomor {$item->nomor} Tahun {$item->tahun}";
+                    // Salinan lama kadang memuat seluruh tabel metadata setelah materi pokok.
+                    $kutipan = $item->nomor_pasal === 'Materi Pokok'
+                        ? rtrim(\Illuminate\Support\Str::before($item->teks_pasal, 'METADATA PERATURAN Tipe Dokumen'))
+                        : $item->teks_pasal;
 
                     // Kumpulkan penanda relasi yang punya isi
                     $relasiTags = [];
@@ -100,7 +104,7 @@
                                 {{ $item->nomor_pasal }} {{ $item->nomor_ayat ?: '' }}
                             </div>
                             {{-- sorot() sudah meng-escape teks, jadi aman dicetak dengan {!! !!} --}}
-                            <div class="quote-text">{!! TeksHelper::sorot($item->teks_pasal, $query) !!}</div>
+                            <div class="quote-text">{!! TeksHelper::sorot($kutipan, $query) !!}</div>
                         </div>
                     @endif
 
