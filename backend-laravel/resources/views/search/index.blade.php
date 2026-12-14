@@ -99,19 +99,4 @@
 
     {{-- Wadah popup (modal) yang diisi HTMX --}}
     <div id="modal-container"></div>
-
-    @if ($user['peran'] === 'Pengelola')
-        @include('layouts.konfirmasi-hapus', [
-            'id' => 'peraturan-hapus',
-            'judul' => 'Hapus peraturan?',
-            'peringatan' => 'Peraturan ini dan seluruh pasalnya akan dihapus. Tindakan ini tidak dapat dibatalkan.',
-            'aksi' => 'Hapus peraturan',
-        ])
-        @include('layouts.konfirmasi-hapus', [
-            'id' => 'pasal-hapus',
-            'judul' => 'Hapus pasal?',
-            'peringatan' => 'Pasal yang dipilih akan dihapus secara permanen. Peraturan dan pasal lainnya tetap tersimpan.',
-            'aksi' => 'Hapus pasal',
-        ])
-    @endif
 @endsection

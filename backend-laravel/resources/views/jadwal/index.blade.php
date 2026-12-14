@@ -16,7 +16,7 @@
             <p>Daftar jadwal rapat harmonisasi Ranperda dan Ranpergub.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+        <div style="display:flex; align-items:center; gap:0.75rem;">
             {{-- Filter tab: Terjadwal / Berlalu --}}
             <div class="jadwal-filter-bar">
                 <button class="jadwal-filter-btn active" onclick="filterJadwal(this,'aktif')">
@@ -46,15 +46,6 @@
 
     {{-- Wadah modal untuk HTMX --}}
     <div id="modal-container"></div>
-
-    @if ($canEdit)
-        @include('layouts.konfirmasi-hapus', [
-            'id' => 'jadwal-hapus',
-            'judul' => 'Hapus jadwal rapat?',
-            'peringatan' => 'Jadwal yang dihapus tidak dapat dikembalikan.',
-            'aksi' => 'Hapus jadwal',
-        ])
-    @endif
 
     <style>
         .jadwal-filter-bar {
@@ -102,10 +93,6 @@
         .jadwal-filter-btn.active .jadwal-filter-count {
             background: #1e3a5f;
             color: #fff;
-        }
-        @media (max-width: 767px) {
-            .jadwal-filter-bar { width: 100%; }
-            .jadwal-filter-btn { flex: 1; justify-content: center; }
         }
         [data-jadwal].jadwal-hidden { display: none !important; }
     </style>

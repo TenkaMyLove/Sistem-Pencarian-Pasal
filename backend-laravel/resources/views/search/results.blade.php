@@ -54,7 +54,6 @@
             @foreach ($items as $item)
                 @php
                     $json = TeksHelper::parseStatusJson($item->status_detail_json ?? null);
-                    $namaPeraturan = "{$item->jenis_peraturan} Nomor {$item->nomor} Tahun {$item->tahun}";
 
                     // Kumpulkan penanda relasi yang punya isi
                     $relasiTags = [];
@@ -90,7 +89,7 @@
                     </div>
 
                     <h4 class="result-title">
-                        {{ $namaPeraturan }}
+                        {{ $item->jenis_peraturan }} Nomor {{ $item->nomor }} Tahun {{ $item->tahun }}
                     </h4>
                     <p class="result-sub">{{ $item->judul }}</p>
 
@@ -146,14 +145,9 @@
                                 <button
                                     type="button"
                                     class="btn btn-sm btn-danger-outline"
-                                    aria-haspopup="dialog"
-                                    aria-controls="peraturan-hapus"
-                                    data-objek="{{ $namaPeraturan }}"
-                                    data-keterangan="{{ $item->judul }}"
                                     hx-post="/pencarian/hapus-peraturan/{{ $item->peraturan_id }}"
                                     hx-swap="none"
-                                    hx-trigger="konfirmasiHapus"
-                                    hx-disabled-elt="this"
+                                    hx-confirm="Hapus peraturan {{ $item->jenis_peraturan }} No. {{ $item->nomor }} Tahun {{ $item->tahun }} beserta seluruh pasalnya? Tindakan ini tidak dapat dibatalkan."
                                     title="Hapus peraturan ini beserta seluruh pasalnya"
                                 >
                                     {!! TeksHelper::ikon('trash') !!}
@@ -164,14 +158,9 @@
                                     <button
                                         type="button"
                                         class="btn btn-sm btn-danger-outline"
-                                        aria-haspopup="dialog"
-                                        aria-controls="pasal-hapus"
-                                        data-objek="{{ trim($item->nomor_pasal . ' ' . $item->nomor_ayat) }}"
-                                        data-keterangan="{{ $namaPeraturan }} — {{ $item->judul }}"
                                         hx-post="/pencarian/hapus-pasal/{{ $item->pasal_id }}"
                                         hx-swap="none"
-                                        hx-trigger="konfirmasiHapus"
-                                        hx-disabled-elt="this"
+                                        hx-confirm="Hapus {{ $item->nomor_pasal }} dari {{ $item->jenis_peraturan }} No. {{ $item->nomor }} Tahun {{ $item->tahun }}? Tindakan ini tidak dapat dibatalkan."
                                         title="Hapus pasal ini dari database"
                                     >
                                         {!! TeksHelper::ikon('close') !!}
