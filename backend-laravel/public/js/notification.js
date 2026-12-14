@@ -4,10 +4,10 @@
  * 1. Web Push (utama): perangkat yang mengaktifkan notifikasi (tombol lonceng di header)
  *    didaftarkan ke server. Server mengirim notifikasi mulai 08:00 WITA walau browser/PWA
  *    sedang tertutup (lihat app/Services/JadwalPushService.php & public/sw.js).
- * 2. Banner di halaman: setiap 60 detik mengambil /jadwal/notifikasi-hari-ini (semua rapat hari ini).
+ * 2. Chip di header menampilkan jumlah rapat hari ini (WITA). Klik untuk membuka agenda.
  * 3. Cadangan: bila Web Push tidak tersedia, notifikasi browser ditampilkan selama halaman terbuka.
  *
- * Ketika tanggal berganti, rapat kemarin hilang dari banner dan notifikasinya ditutup otomatis.
+ * Ketika tanggal berganti, rapat kemarin hilang dari agenda dan notifikasinya ditutup otomatis.
  * Notifikasi aktif mulai pukul 08:00 WITA (jam server, bukan jam perangkat).
  */
 (function () {
@@ -16,16 +16,18 @@
   var ENDPOINT = '/jadwal/notifikasi-hari-ini';
   var POLL_INTERVAL_MS = 60 * 1000;
   var WORK_START = '08:00:00';
-  var DISMISS_MS = 5 * 60 * 1000;
-  var DISMISS_KEY = 'jadwal_notif_dismissed';
+  var MUTED_KEY = 'jadwal_notif_muted';
   var TAG_PREFIX = 'jadwal-';
 
-  var banner, list, permBtn, toggleBtn;
+  var chip, toggleBtn, panel, switchBtn, permissionHelp;
   var vapidKey = '';
-  var pushActive = false; // true bila perangkat ini terdaftar Web Push di server
-  var pushFailed = false; // pendaftaran Web Push gagal -> pakai notifikasi lokal sebagai cadangan
-  var subscribing = null; // pendaftaran yang sedang berjalan (cegah subscribe ganda)
-  var state = 'hidden';   // status tombol lonceng: aktif | mati | diblokir | ios-pasang | hidden
+  var pushActive = false;
+  var subscribing = null;
+  var muted = false;
+  var permissionRequest = null;
+  var lastPermission;
+  var lastCheck = 0;
+  var lastAgenda = '';
 
   // ── Util ──
 
@@ -43,60 +45,14 @@
     return el ? el.content : '';
   }
 
-  function postJson(url, data) {
-    return fetch(url, {
+  async function postJson(url, data) {
+    var resp = await fetch(url, {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': csrfToken() },
       body: JSON.stringify(data),
-    }).then(function (resp) {
-      // Diarahkan ke halaman lain = sesi login habis (middleware role:staff)
-      if (resp.redirected) throw tandai(new Error('redirect'), 'sesi', 'redirect');
-      if (resp.status === 401 || resp.status === 419) throw tandai(new Error('HTTP ' + resp.status), 'sesi', resp.status);
-      if (!resp.ok) throw tandai(new Error('HTTP ' + resp.status), 'server', resp.status);
-      return resp.json().catch(function () { throw tandai(new Error('bukan JSON'), 'server', 'json'); });
-    }).then(function (json) {
-      if (!json || !json.success) throw tandai(new Error('Gagal'), 'server', 'gagal');
-      return json;
-    }, function (err) {
-      if (err && err.tahap) throw err;
-      throw tandai(err, 'jaringan', 'fetch'); // fetch gagal total (offline / server tak terjangkau)
     });
-  }
-
-  /** Beri label tahap kegagalan agar pesan ke pengguna tepat. */
-  function tandai(err, tahap, kode) {
-    err = err instanceof Error ? err : new Error(String(err));
-    err.tahap = tahap;
-    err.kode = kode;
-    return err;
-  }
-
-  /** Pesan yang mudah dipahami pengguna sesuai penyebab kegagalan Web Push. */
-  function pesanGagal(err) {
-    var tahap = (err && err.tahap) || 'lain';
-    if (!navigator.onLine) tahap = 'jaringan';
-    var kode = ' (kode: ' + tahap + (err && err.kode ? '-' + err.kode : '') + ')';
-
-    switch (tahap) {
-      case 'sw':
-        return 'Notifikasi belum dapat diaktifkan karena aplikasi masih disiapkan. ' +
-          'Muat ulang halaman, lalu ketuk ikon lonceng sekali lagi.' + kode;
-      case 'sesi':
-        return 'Sesi login Anda sudah berakhir. Muat ulang halaman atau masuk kembali, ' +
-          'lalu ketuk ikon lonceng sekali lagi.' + kode;
-      case 'push':
-        return 'Browser ini belum dapat mendaftarkan notifikasi. Pastikan browser sudah versi terbaru ' +
-          'dan notifikasi untuk situs ini diizinkan, lalu coba lagi. ' +
-          'Bila tetap gagal, gunakan Google Chrome atau Microsoft Edge.' + kode;
-      case 'server':
-        return 'Server belum dapat menyimpan pengaturan notifikasi perangkat ini. ' +
-          'Silakan coba beberapa saat lagi atau hubungi pengelola aplikasi.' + kode;
-      case 'jaringan':
-        return 'Perangkat sedang tidak terhubung ke internet. Periksa koneksi, lalu ketuk ikon lonceng sekali lagi.' + kode;
-      default:
-        return 'Notifikasi belum dapat diaktifkan. Muat ulang halaman lalu coba lagi.' + kode;
-    }
+    if (resp.redirected || !resp.ok || !(await resp.json()).success) throw new Error();
   }
 
   function withTimeout(promise, ms) {
@@ -106,7 +62,7 @@
   }
 
   function notificationsSupported() {
-    return 'Notification' in window;
+    return typeof Notification !== 'undefined';
   }
 
   function pushSupported() {
@@ -130,13 +86,6 @@
     return out;
   }
 
-  function swReady() {
-    if (!('serviceWorker' in navigator)) return Promise.reject(tandai(new Error('no sw'), 'sw', 'none'));
-    return withTimeout(navigator.serviceWorker.ready, 10000).catch(function (err) {
-      throw tandai(err, 'sw', 'timeout');
-    });
-  }
-
   function swRegistration() {
     if (!('serviceWorker' in navigator)) return Promise.resolve(null);
     return navigator.serviceWorker.getRegistration().then(function (reg) {
@@ -153,37 +102,32 @@
     return postJson('/notifikasi/langganan', json);
   }
 
-  /**
-   * Daftarkan perangkat ini (pakai langganan lama bila ada) lalu simpan ke server.
-   * Pendaftaran pertama ke layanan push bisa memakan beberapa detik; panggilan bersamaan
-   * memakai proses yang sama agar tidak tercipta dua langganan.
-   */
-  function subscribePush() {
+  async function subscribePush() {
+    var reg = await withTimeout(navigator.serviceWorker.ready, 10000);
+    var sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapidKey),
+      });
+    }
+    await saveSubscription(sub);
+    pushActive = true;
+  }
+
+  // Bila pendaftaran gagal, pengingat lokal tetap berjalan selama halaman terbuka.
+  function syncPush(retry) {
+    if (!pushSupported() || !isEnabled()) return Promise.resolve();
     if (subscribing) return subscribing;
-    subscribing = swReady().then(function (reg) {
-      return reg.pushManager.getSubscription().then(function (sub) {
-        return sub || reg.pushManager.subscribe({
-          userVisibleOnly: true,
-          applicationServerKey: urlBase64ToUint8Array(vapidKey),
-        });
-      }).catch(function (err) {
-        // Ditolak browser / layanan push (mis. kunci VAPID tidak valid, push dimatikan di browser)
-        throw tandai(err, 'push', err && err.name ? err.name : 'error');
-      });
-    }).then(function (sub) {
-      return saveSubscription(sub).then(function () {
-        pushActive = true;
-        pushFailed = false;
-        return sub;
-      });
-    }).catch(function (err) {
-      if (window.console) console.warn('Web Push gagal didaftarkan:', err);
-      pushActive = false;
-      pushFailed = true;
-      throw err;
-    }).finally(function () {
+    pushActive = false;
+    subscribing = subscribePush().catch(async function () {
+      if (!retry) return;
+      await new Promise(function (resolve) { setTimeout(resolve, 1500); });
+      if (isEnabled()) await subscribePush();
+    }).catch(function () {}).finally(function () {
       subscribing = null;
       updateUi();
+      if (!pushActive && isEnabled()) check();
     });
     return subscribing;
   }
@@ -202,138 +146,187 @@
     });
   }
 
-  /** Saat halaman dibuka: bila izin sudah diberikan, pastikan langganan tersimpan untuk akun yang login. */
-  function syncPush() {
-    if (!pushSupported() || Notification.permission !== 'granted') return Promise.resolve();
-    return subscribePush().catch(function () {});
+  // ── Panel lonceng dan izin notifikasi ──
+
+  function permission() {
+    if (!notificationsSupported() || (isIos() && !isStandalone())) return 'unsupported';
+    return Notification.permission;
   }
 
-  // ── Tombol lonceng (header) ──
-
-  function computeState() {
-    if (isIos() && !isStandalone()) return 'ios-pasang'; // iOS: notifikasi hanya untuk PWA di Layar Utama
-    if (!notificationsSupported()) return 'hidden';
-    if (Notification.permission === 'denied') return 'diblokir';
-    if (Notification.permission === 'granted' && (pushActive || !pushSupported())) return 'aktif';
-    return 'mati';
+  function isEnabled() {
+    return !muted && permission() === 'granted';
   }
 
-  var TITLES = {
-    'aktif': 'Notifikasi jadwal rapat aktif di perangkat ini',
-    'mati': 'Aktifkan notifikasi jadwal rapat',
-    'diblokir': 'Notifikasi diblokir di pengaturan browser',
-    'ios-pasang': 'Pasang aplikasi ke Layar Utama untuk menerima notifikasi',
-  };
+  function setMuted(value) {
+    muted = value;
+    try {
+      if (value) localStorage.setItem(MUTED_KEY, '1');
+      else localStorage.removeItem(MUTED_KEY);
+    } catch (_) {}
+  }
 
   function updateUi() {
-    state = computeState();
-    if (toggleBtn) {
-      toggleBtn.classList.toggle('hidden', state === 'hidden');
-      toggleBtn.setAttribute('data-state', state);
-      toggleBtn.title = TITLES[state] || '';
-      toggleBtn.setAttribute('aria-label', TITLES[state] || 'Notifikasi jadwal rapat');
+    var status = permission();
+    var enabled = isEnabled();
+    var needsHelp = status === 'denied' || (status === 'default' && permissionRequest !== null);
+    toggleBtn.dataset.state = status === 'unsupported' ? 'agenda' : enabled ? 'aktif' : 'mati';
+    switchBtn.hidden = status === 'unsupported';
+
+    if (!needsHelp) permissionHelp.hidden = true;
+    switchBtn.removeAttribute('aria-controls');
+    switchBtn.removeAttribute('aria-expanded');
+    switchBtn.removeAttribute('role');
+    switchBtn.removeAttribute('aria-checked');
+    if (needsHelp) {
+      switchBtn.dataset.action = 'help';
+      switchBtn.textContent = 'Cara mengizinkan notifikasi';
+      switchBtn.setAttribute('aria-controls', permissionHelp.id);
+      switchBtn.setAttribute('aria-expanded', String(!permissionHelp.hidden));
+    } else if (status === 'granted') {
+      switchBtn.dataset.action = 'toggle';
+      switchBtn.setAttribute('role', 'switch');
+      switchBtn.setAttribute('aria-checked', String(enabled));
+      switchBtn.textContent = enabled && !pushActive && !subscribing
+        ? 'Notifikasi saat halaman terbuka' : 'Notifikasi perangkat';
+    } else {
+      switchBtn.dataset.action = 'enable';
+      switchBtn.textContent = 'Nyalakan notifikasi';
     }
-    if (permBtn) permBtn.classList.toggle('hidden', state !== 'mati');
   }
 
-  function enable() {
-    if (!notificationsSupported()) return Promise.resolve();
-    // Harus dipicu klik pengguna (syarat Safari/Chrome)
-    return Promise.resolve(Notification.requestPermission()).then(function (perm) {
-      if (perm !== 'granted') return;
-      if (!pushSupported()) return;
-      // Kegagalan pertama sering hanya sementara (mis. service worker baru sedang diaktifkan setelah
-      // pembaruan aplikasi): coba sekali lagi diam-diam sebelum menampilkan pesan ke pengguna.
-      return subscribePush().catch(function (err) {
-        if (err && err.tahap === 'sesi') throw err;
-        return new Promise(function (resolve) { setTimeout(resolve, 1500); }).then(subscribePush);
-      }).then(function () {
-        return swRegistration().then(function (reg) {
-          if (reg) {
-            reg.showNotification('Notifikasi jadwal rapat aktif', {
-              body: 'Anda akan diberi tahu jadwal rapat harmonisasi setiap hari mulai pukul 08:00 WITA.',
-              icon: '/images/icon-192.png',
-              tag: 'notif-aktif',
-            });
-          }
-        });
-      }).catch(function (err) {
-        alert(pesanGagal(err));
-      });
-    }).then(function () {
+  function startNotifications(retry) {
+    syncPush(retry);
+    if (!pushSupported()) check();
+  }
+
+  // Browser dapat mengubah izin situs sebelum requestPermission selesai.
+  function refreshPermission() {
+    var status = permission();
+    if (status === lastPermission) return;
+    var requested = permissionRequest !== null;
+    permissionRequest = null;
+    lastPermission = status;
+    if (status === 'granted') {
+      if (requested) setMuted(false);
+      if (!muted) startNotifications(requested);
+    } else {
+      pushActive = false;
+    }
+    updateUi();
+  }
+
+  async function enable() {
+    if (permission() === 'granted') {
+      setMuted(false);
+      startNotifications(true);
+      updateUi();
+      return;
+    }
+    if (permissionRequest || permission() !== 'default') return;
+    var request;
+    try {
+      // Panggil langsung dari klik tombol, sebelum menunggu permintaan lain.
+      request = Notification.requestPermission();
+      permissionRequest = request;
+      updateUi();
+      await request;
+    } catch (_) {
+      // Izin dapat ditutup atau ditolak tanpa memengaruhi agenda.
+    } finally {
+      if (permissionRequest === request) {
+        refreshPermission();
+        permissionRequest = null;
+        updateUi();
+      }
+    }
+  }
+
+  function setPanelOpen(open) {
+    panel.hidden = !open;
+    if (!open) permissionHelp.hidden = true;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  function initPanel() {
+    try { muted = localStorage.getItem(MUTED_KEY) === '1'; } catch (_) {}
+    lastPermission = permission();
+    if (navigator.permissions && lastPermission !== 'unsupported') {
+      navigator.permissions.query({ name: 'notifications' }).then(function (status) {
+        status.onchange = refreshPermission;
+      }).catch(function () {});
+    }
+    window.addEventListener('focus', refreshPermission);
+    window.addEventListener('storage', function (event) {
+      if (event.key !== MUTED_KEY) return;
+      muted = event.newValue === '1';
+      if (!muted) syncPush();
+      updateUi();
+    });
+    toggleBtn.addEventListener('click', function () {
+      setPanelOpen(panel.hidden);
+      if (panel.hidden) return;
+      refreshPermission();
       updateUi();
       check();
     });
-  }
 
-  window.enableJadwalNotifications = enable;
-
-  window.toggleJadwalNotifications = function () {
-    if (state === 'ios-pasang') {
-      alert('Di iPhone/iPad, notifikasi hanya tersedia setelah aplikasi P3H Kalsel ditambahkan ke Layar Utama ' +
-        '(iOS 16.4 atau lebih baru). Setelah terpasang, buka aplikasinya lalu ketuk ikon lonceng.');
-      if (typeof window.openPwaModal === 'function') window.openPwaModal();
-      return;
-    }
-    if (state === 'diblokir') {
-      alert('Notifikasi diblokir untuk situs ini. Izinkan melalui pengaturan situs di browser ' +
-        '(ikon gembok di samping alamat situs → Notifikasi → Izinkan), lalu muat ulang halaman.');
-      return;
-    }
-    if (state === 'aktif') {
-      if (!pushSupported()) {
-        alert('Notifikasi aktif selama halaman ini terbuka. Browser ini tidak mendukung notifikasi saat aplikasi tertutup.');
+    switchBtn.addEventListener('click', async function () {
+      if (switchBtn.dataset.action === 'help') {
+        permissionHelp.hidden = !permissionHelp.hidden;
+        switchBtn.setAttribute('aria-expanded', String(!permissionHelp.hidden));
         return;
       }
-      if (confirm('Matikan notifikasi jadwal rapat di perangkat ini?')) {
-        unsubscribePush().catch(function () {}).then(updateUi);
-      }
-      return;
-    }
-    enable();
-  };
-
-  // ── Banner di halaman ──
-
-  function isDismissed() {
-    var t = parseInt(sessionStorage.getItem(DISMISS_KEY) || '0', 10);
-    return t && Date.now() - t < DISMISS_MS;
-  }
-
-  function renderBanner(items) {
-    if (!banner || !list) return;
-
-    if (items.length === 0 || isDismissed()) {
-      banner.classList.add('hidden');
-      return;
-    }
-
-    list.textContent = '';
-    items.forEach(function (item) {
-      var row = document.createElement('div');
-      row.className = 'jadwal-notif-item';
-
-      var time = document.createElement('span');
-      time.className = 'jadwal-notif-time';
-      time.textContent = formatJam(item.jam) + ' WITA';
-
-      var desc = document.createElement('span');
-      desc.className = 'jadwal-notif-desc';
-      desc.textContent = (item.jenis_rancangan || '') + ' — ' + (item.tentang || '');
-
-      row.appendChild(time);
-      row.appendChild(desc);
-      list.appendChild(row);
+      if (!isEnabled()) return enable();
+      setMuted(true);
+      updateUi();
+      switchBtn.disabled = true;
+      try { await unsubscribePush(); } catch (_) {}
+      switchBtn.disabled = false;
     });
 
-    updateUi();
-    banner.classList.remove('hidden');
+    function closePanel() {
+      setPanelOpen(false);
+      toggleBtn.focus();
+    }
+    document.getElementById('notif-close').addEventListener('click', closePanel);
+    document.addEventListener('keydown', function (event) {
+      if (!panel.hidden && event.key === 'Escape') closePanel();
+    });
+    function closeOutside(event) {
+      if (!panel.hidden && !panel.contains(event.target) && !toggleBtn.contains(event.target)) setPanelOpen(false);
+    }
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
   }
 
-  window.dismissJadwalBanner = function () {
-    if (banner) banner.classList.add('hidden');
-    sessionStorage.setItem(DISMISS_KEY, Date.now().toString());
-  };
+  function renderAgenda(items, tanggal) {
+    // Jangan bacakan ulang daftar yang sama pada setiap polling.
+    var agenda = JSON.stringify([tanggal, items]);
+    if (agenda === lastAgenda) return;
+    lastAgenda = agenda;
+
+    chip.hidden = items.length === 0;
+    chip.textContent = items.length + ' rapat hari ini';
+    toggleBtn.classList.toggle('has-meetings', !chip.hidden);
+    toggleBtn.setAttribute('aria-label', chip.hidden ? toggleBtn.title : chip.textContent + ', buka agenda dan notifikasi');
+
+    var date = document.getElementById('notif-date');
+    date.dateTime = tanggal;
+    date.textContent = new Date(tanggal + 'T00:00:00+08:00').toLocaleDateString('id-ID', {
+      timeZone: 'Asia/Makassar', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+    });
+
+    var template = document.getElementById('notif-meeting');
+    var meetings = items.map(function (item) {
+      var row = template.content.cloneNode(true);
+      row.querySelector('time').textContent = formatJam(item.jam);
+      row.querySelector('strong').textContent = [item.jenis_rancangan, item.tentang].filter(Boolean).join(' — ');
+      row.querySelector('.notif-agenda-team').textContent = [item.tim_pokja, item.nama_kompilator].filter(Boolean).join(' · ');
+      return row;
+    });
+    document.getElementById('notif-empty').hidden = items.length > 0;
+    document.getElementById('notif-meetings').replaceChildren(...meetings);
+  }
 
   // ── Notifikasi browser (cadangan tanpa Web Push) ──
 
@@ -375,8 +368,7 @@
 
       // Web Push aktif/sedang didaftarkan: notifikasi dikirim server, jangan dobel dari halaman.
       // Notifikasi lokal hanya cadangan bila Web Push tidak didukung atau gagal didaftarkan.
-      if (pushSupported() && Notification.permission === 'granted' && !pushFailed) return;
-      if (!notificationsSupported() || Notification.permission !== 'granted') return;
+      if (pushActive || subscribing || !isEnabled()) return;
 
       var notified = getNotified(tanggal);
       var baru = items.filter(function (it) { return notified.indexOf(it.id) === -1; });
@@ -393,7 +385,7 @@
         };
         try {
           // Chrome Android hanya mendukung notifikasi lewat service worker
-          if (reg) reg.showNotification(title, options);
+          if (reg) reg.showNotification(title, options).catch(function () {});
           else new Notification(title, options);
           notified.push(item.id);
         } catch (_) {}
@@ -405,6 +397,7 @@
   // ── Polling ──
 
   function check() {
+    var requestId = ++lastCheck;
     return fetch(ENDPOINT, {
       headers: { Accept: 'application/json' },
       credentials: 'same-origin',
@@ -412,23 +405,24 @@
     })
       .then(function (resp) { return resp.ok ? resp.json() : null; })
       .then(function (json) {
-        if (!json || !json.success) return;
-        // Sebelum jam kerja (08:00 WITA) belum ada notifikasi
-        var items = (json.jam_server || '') >= WORK_START ? (json.data || []) : [];
-        renderBanner(items);
-        return syncBrowserNotifications(items, json.tanggal || '');
+        if (requestId !== lastCheck || !json || !json.success || !Array.isArray(json.data)) return;
+        renderAgenda(json.data, json.tanggal);
+        // Batas jam kerja hanya berlaku untuk pengingat otomatis.
+        var items = json.jam_server >= WORK_START ? json.data : [];
+        return syncBrowserNotifications(items, json.tanggal);
       })
       .catch(function () { /* jaringan/sesi bermasalah — coba lagi di polling berikutnya */ });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    banner = document.getElementById('jadwal-notif-banner');
-    list = document.getElementById('jadwal-notif-list');
-    permBtn = document.getElementById('jadwal-notif-enable');
+    chip = document.getElementById('notif-agenda-chip');
     toggleBtn = document.getElementById('notif-toggle-btn');
+    panel = document.getElementById('notif-panel');
+    switchBtn = document.getElementById('notif-switch');
+    permissionHelp = document.getElementById('notif-permission-help');
     var vapidMeta = document.querySelector('meta[name="vapid-public-key"]');
     vapidKey = vapidMeta ? vapidMeta.content : '';
-    if (!banner) return; // hanya dirender untuk pegawai (bukan Tamu)
+    if (!toggleBtn || !panel) return; // hanya dirender untuk pegawai (bukan Tamu)
 
     // Keluar: hapus langganan perangkat ini dulu agar akun berikutnya tidak menerima notifikasi akun ini
     var logout = document.getElementById('logout-link');
@@ -441,14 +435,23 @@
       });
     }
 
+    initPanel();
     updateUi();
-    syncPush(); // tombol lonceng diperbarui otomatis setelah pendaftaran selesai
+    syncPush();
     check();
     setInterval(check, POLL_INTERVAL_MS);
 
+    // Segera sesuaikan agenda setelah tambah, ubah, atau hapus jadwal.
+    document.addEventListener('htmx:afterSwap', function (event) {
+      if (event.detail.target && event.detail.target.id === 'jadwal-table-container') check();
+    });
+
     // Segera perbarui ketika tab/PWA kembali aktif
     document.addEventListener('visibilitychange', function () {
-      if (document.visibilityState === 'visible') check();
+      if (document.visibilityState === 'visible') {
+        refreshPermission();
+        check();
+      }
     });
   });
 })();

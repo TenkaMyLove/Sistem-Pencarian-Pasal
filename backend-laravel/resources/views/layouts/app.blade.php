@@ -83,8 +83,8 @@
 
     {{-- CSS halaman (hasil pencarian, tabel, modal, dll.) --}}
     <link rel="stylesheet" href="/css/style.css?v=2">
-    {{-- Banner notifikasi jadwal rapat hari ini --}}
-    <link rel="stylesheet" href="/css/notification.css?v=2">
+    {{-- Chip dan panel rapat hari ini --}}
+    <link rel="stylesheet" href="/css/notification.css?v=5">
 
     {{-- HTMX --}}
     <script src="https://unpkg.com/htmx.org@1.9.10" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
@@ -149,7 +149,7 @@
                 <h1 class="text-[14px] sm:text-[17px] lg:text-[18px] font-bold text-[#0b192c] tracking-tight uppercase truncate">{{ mb_strtoupper($title) }}</h1>
             </div>
 
-            <div class="flex items-center gap-2 sm:gap-space-md flex-shrink-0 py-2">
+            <div class="relative flex items-center gap-2 sm:gap-space-md flex-shrink-0 py-2">
                 <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-[#0b192c] text-white rounded-lg flex-shrink-0">
                     <span class="text-white flex-shrink-0">{!! TeksHelper::ikon('person', 18) !!}</span>
                     <div class="flex flex-col min-w-0 text-left leading-tight">
@@ -164,20 +164,56 @@
                         <span>Masuk</span>
                     </a>
                 @else
-                    {{-- Notifikasi jadwal rapat di perangkat ini (Web Push) — status diatur oleh /js/notification.js --}}
                     <button
                         type="button"
                         id="notif-toggle-btn"
-                        class="notif-toggle-btn hidden h-9 w-9 border border-outline-variant rounded-lg flex items-center justify-center transition-colors"
-                        onclick="toggleJadwalNotifications()"
-                        aria-label="Notifikasi jadwal rapat"
-                        title="Notifikasi jadwal rapat"
+                        class="notif-toggle-btn h-9 border border-outline-variant rounded-lg flex items-center justify-center transition-colors"
+                        aria-controls="notif-panel"
+                        aria-expanded="false"
+                        aria-label="Rapat harmonisasi hari ini dan notifikasi"
+                        title="Rapat harmonisasi hari ini dan notifikasi"
                     >
-                        {!! TeksHelper::ikon('notifications', 18) !!}
-                        <span class="notif-toggle-dot" aria-hidden="true"></span>
+                        <span class="notif-bell" aria-hidden="true">
+                            {!! TeksHelper::ikon('notifications', 18) !!}
+                            <span class="notif-toggle-dot"></span>
+                        </span>
+                        <span id="notif-agenda-chip" hidden></span>
                     </button>
 
-                    <a href="/logout" id="logout-link" class="h-9 px-3 sm:px-space-md bg-surface-container text-on-surface border border-outline-variant font-semibold text-[13px] flex items-center gap-1.5 transition-colors rounded-lg hover:bg-surface-container-high">
+                    <section id="notif-panel" class="notif-panel" aria-labelledby="notif-panel-title" hidden>
+                        <div class="notif-panel-head">
+                            <div>
+                                <h2 id="notif-panel-title">Rapat harmonisasi hari ini</h2>
+                                <time id="notif-date"></time>
+                            </div>
+                            <button type="button" id="notif-close" class="modal-close-btn" aria-label="Tutup agenda">
+                                {!! TeksHelper::ikon('close', 18) !!}
+                            </button>
+                        </div>
+                        <div id="notif-agenda" aria-live="polite">
+                            <p id="notif-empty" hidden>Tidak ada rapat harmonisasi hari ini.</p>
+                            <ol id="notif-meetings"></ol>
+                        </div>
+                        <template id="notif-meeting">
+                            <li class="notif-agenda-row">
+                                <div><time></time><small>WITA</small></div>
+                                <div>
+                                    <strong></strong>
+                                    <p class="notif-agenda-team"></p>
+                                </div>
+                            </li>
+                        </template>
+                        <div class="notif-panel-footer">
+                            <a href="/jadwal">{!! TeksHelper::ikon('event_available', 16) !!} Semua jadwal</a>
+                            <button type="button" id="notif-switch" hidden>Nyalakan notifikasi</button>
+                        </div>
+                        <p id="notif-permission-help" hidden>
+                            Klik ikon di sebelah kiri alamat situs. Pilih <strong>Notifikasi</strong>
+                            (Notifications), lalu pilih <strong>Izinkan</strong> (Allow) atau nyalakan sakelarnya.
+                        </p>
+                    </section>
+
+                    <a href="/logout" id="logout-link" aria-label="Keluar" title="Keluar" class="h-9 px-3 sm:px-space-md bg-surface-container text-on-surface border border-outline-variant font-semibold text-[13px] flex items-center gap-1.5 transition-colors rounded-lg hover:bg-surface-container-high">
                         {!! TeksHelper::ikon('logout', 17) !!}
                         <span>Keluar</span>
                     </a>
@@ -187,24 +223,6 @@
 
         <main class="w-full pt-16 pb-24 lg:pb-0 bg-surface flex-1">
             <div class="content-body">
-                @unless ($isGuest)
-                    {{-- Diisi oleh /js/notification.js bila ada rapat hari ini --}}
-                    <div id="jadwal-notif-banner" class="jadwal-notif-banner hidden" role="status" aria-live="polite">
-                        <div class="jadwal-notif-inner">
-                            <span class="jadwal-notif-icon">{!! TeksHelper::ikon('notifications', 22) !!}</span>
-                            <div class="jadwal-notif-content">
-                                <a href="/jadwal" class="jadwal-notif-title">Jadwal Rapat Hari Ini</a>
-                                <div id="jadwal-notif-list"></div>
-                                <button type="button" id="jadwal-notif-enable" class="jadwal-notif-enable hidden" onclick="enableJadwalNotifications()">
-                                    Aktifkan notifikasi perangkat
-                                </button>
-                            </div>
-                            <button type="button" class="jadwal-notif-close" onclick="dismissJadwalBanner()" aria-label="Tutup">
-                                {!! TeksHelper::ikon('close', 18) !!}
-                            </button>
-                        </div>
-                    </div>
-                @endunless
                 @yield('content')
             </div>
         </main>
@@ -404,8 +422,7 @@
     </script>
 
     @unless ($isGuest)
-        {{-- Notifikasi jadwal rapat hari ini (banner + notifikasi browser) --}}
-        <script src="/js/notification.js?v=6" defer></script>
+        <script src="/js/notification.js?v=9" defer></script>
     @endunless
 
 </body>

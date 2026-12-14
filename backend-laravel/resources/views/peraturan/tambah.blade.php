@@ -98,7 +98,7 @@
                 <div class="grid-3">
                     <div class="field">
                         <label for="jenis_peraturan">Jenis Peraturan <span class="req">*</span></label>
-                        <select id="jenis_peraturan" name="jenis_peraturan" class="select" required>
+                        <select id="jenis_peraturan" name="jenis_peraturan" class="select" data-pemilih="jenis peraturan" required>
                             @foreach (config('p3h.jenis') as $j)
                                 <option value="{{ $j }}" @selected(($v['jenis_peraturan'] ?? '') === $j)>{{ $j }}</option>
                             @endforeach
@@ -138,7 +138,7 @@
                 <div class="grid-2">
                     <div class="field">
                         <label for="wilayah">Wilayah <span class="req">*</span></label>
-                        <select id="wilayah" name="wilayah" class="select" required>
+                        <select id="wilayah" name="wilayah" class="select" data-pemilih="wilayah" required>
                             @foreach (config('p3h.wilayah') as $w)
                                 {{-- Jika belum ada pilihan sebelumnya, "Nasional" terpilih --}}
                                 <option value="{{ $w }}" @selected(($v['wilayah'] ?? '') === $w || (empty($v['wilayah']) && $w === 'Nasional'))>{{ $w }}</option>
@@ -147,7 +147,7 @@
                     </div>
                     <div class="field">
                         <label for="sektor">Sektor <span class="req">*</span></label>
-                        <select id="sektor" name="sektor" class="select" required>
+                        <select id="sektor" name="sektor" class="select" data-pemilih="sektor" required>
                             @foreach (config('p3h.sektor') as $s)
                                 <option value="{{ $s }}" @selected(($v['sektor'] ?? '') === $s)>{{ $s }}</option>
                             @endforeach
@@ -194,4 +194,6 @@
             </div>
         </aside>
     </div>
+
+    @include('peraturan.pemilih')
 @endsection
