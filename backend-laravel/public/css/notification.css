@@ -1,118 +1,23 @@
-/* ── Banner Notifikasi Jadwal Rapat Hari Ini ── */
-.jadwal-notif-banner {
-  position: sticky;
-  top: calc(64px + env(safe-area-inset-top, 0px)); /* di bawah header tetap */
-  z-index: 25;
-}
-.jadwal-notif-banner.hidden {
-  display: none;
-}
-.jadwal-notif-inner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 14px 18px;
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  border: 1px solid #bfdbfe;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-}
-.jadwal-notif-icon {
-  color: #1d4ed8;
-  flex-shrink: 0;
-  margin-top: 1px;
-  display: flex;
-}
-.jadwal-notif-content {
-  flex: 1;
-  min-width: 0;
-}
-.jadwal-notif-title {
-  font-size: 14px;
-  font-weight: 700;
-  color: #0b192c;
-  display: block;
-  margin-bottom: 6px;
-}
-.jadwal-notif-item {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  font-size: 13px;
-  color: #1e293b;
-  line-height: 1.5;
-  padding: 2px 0;
-}
-.jadwal-notif-time {
-  font-weight: 700;
-  color: #1d4ed8;
-  white-space: nowrap;
-  font-size: 12.5px;
-}
-.jadwal-notif-desc {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-.jadwal-notif-enable {
-  margin-top: 8px;
-  background: #1d4ed8;
-  color: #fff;
-  border: 0;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.jadwal-notif-enable.hidden {
-  display: none;
-}
-.jadwal-notif-enable:hover {
-  background: #1e40af;
-}
-.jadwal-notif-close {
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  color: #64748b;
-  padding: 4px;
-  border-radius: 6px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
-}
-.jadwal-notif-close:hover {
-  background: rgba(0, 0, 0, 0.06);
-}
-
-@media (max-width: 1023px) {
-  .jadwal-notif-inner {
-    border-radius: 10px;
-    padding: 12px 14px;
-  }
-}
-
 /* ── Tombol lonceng notifikasi (header) ── */
 .notif-toggle-btn {
-  position: relative;
+  min-width: 36px;
   background: var(--md-sys-color-surface-container, #f1f5f9);
   color: #475569;
   cursor: pointer;
   flex-shrink: 0;
 }
-.notif-toggle-btn.hidden {
-  display: none;
-}
-.notif-toggle-btn:hover {
+.notif-toggle-btn:hover,
+.notif-toggle-btn[aria-expanded="true"] {
   background: #e2e8f0;
+}
+.notif-bell {
+  position: relative;
+  display: inline-flex;
 }
 .notif-toggle-dot {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: -2px;
+  right: -3px;
   width: 8px;
   height: 8px;
   border-radius: 9999px;
@@ -120,20 +25,160 @@
   box-sizing: content-box;
   display: none;
 }
-.notif-toggle-btn[data-state="aktif"] {
+.notif-toggle-btn[data-state="aktif"],
+.notif-toggle-btn.has-meetings {
   color: #1d4ed8;
   background: #eff6ff;
   border-color: #bfdbfe;
+}
+.notif-toggle-btn.has-meetings {
+  padding-inline: 10px 13px;
+  gap: 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.notif-toggle-btn.has-meetings:hover,
+.notif-toggle-btn.has-meetings[aria-expanded="true"] {
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+@media (max-width: 767px) {
+  header:has(.notif-toggle-btn.has-meetings) h1 {
+    white-space: normal;
+    font-size: clamp(12px, 3.5vw, 14px);
+    line-height: 16px;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 479px) {
+  .notif-toggle-btn.has-meetings {
+    padding-inline: 8px 10px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .notif-toggle-btn.has-meetings ~ #logout-link {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+  .notif-toggle-btn.has-meetings ~ #logout-link span { display: none; }
 }
 .notif-toggle-btn[data-state="aktif"] .notif-toggle-dot {
   display: block;
   background: #16a34a;
 }
-.notif-toggle-btn[data-state="mati"] .notif-toggle-dot,
-.notif-toggle-btn[data-state="ios-pasang"] .notif-toggle-dot {
+.notif-toggle-btn[data-state="mati"] .notif-toggle-dot {
   display: block;
   background: #f59e0b;
 }
-.notif-toggle-btn[data-state="diblokir"] {
-  color: #94a3b8;
+
+/* Daftar rapat di bawah lonceng. */
+.notif-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(400px, 100vw - 24px);
+  max-height: calc(100dvh - 96px - env(safe-area-inset-top, 0px));
+  overflow: hidden;
+  font-family: var(--font);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notif-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 1023px) {
+  .notif-panel {
+    /* Sisakan ruang untuk navigasi bawah dan area aman PWA. */
+    max-height: calc(100dvh - 136px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+.notif-panel-head, .notif-panel-footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+}
+.notif-panel-head h2 {
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+}
+#notif-date, .notif-agenda-team {
+  font-size: 12px;
+  color: #475569;
+}
+#notif-agenda {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#notif-empty, .notif-agenda-row {
+  border-top: 1px solid var(--border);
+  padding: 12px 16px;
+}
+.notif-agenda-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.notif-agenda-row time {
+  color: #1d4ed8;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.notif-agenda-row small {
+  display: block;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 500;
+}
+.notif-agenda-team:not(:empty) { margin-top: 4px; }
+.notif-panel-footer {
+  flex-wrap: wrap;
+  background: var(--canvas);
+  border-top: 1px solid var(--border);
+  padding-block: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.notif-panel-footer a, #notif-switch:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+.notif-panel-footer a:hover, #notif-switch[aria-controls]:hover { text-decoration: underline; }
+#notif-switch[data-action="enable"] {
+  color: var(--surface);
+  background: var(--navy);
+  padding: 0 12px;
+  border-radius: var(--radius);
+}
+#notif-switch[data-action="enable"]:hover { background: var(--navy-hover); }
+#notif-switch[aria-controls] { color: var(--blue); }
+#notif-permission-help {
+  padding: 0 16px 14px;
+  font-size: 12px;
+  background: var(--canvas);
+}
+#notif-switch[role="switch"]::after {
+  content: "";
+  width: 32px;
+  height: 18px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 9px, white 6px, transparent 6.5px) var(--muted);
+}
+#notif-switch[aria-checked="true"]::after {
+  background: radial-gradient(circle at 23px, white 6px, transparent 6.5px) #1d4ed8;
 }

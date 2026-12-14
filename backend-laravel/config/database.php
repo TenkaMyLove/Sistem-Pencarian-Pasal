@@ -65,7 +65,7 @@ return [
                 return $db;
             })(),
             'username' => env('DB_USERNAME') ?: env('MYSQLUSER') ?: env('MYSQL_USER') ?: 'root',
-            'password' => env('DB_PASSWORD') ?: env('MYSQLPASSWORD') ?: env('MYSQL_PASSWORD') ?: 'NUzQRRFlTUjARzfldNlascVkWETCbbKu',
+            'password' => env('DB_PASSWORD') ?: env('MYSQLPASSWORD') ?: env('MYSQL_PASSWORD', ''),
             'unix_socket' => env('DB_SOCKET', ''),
             'charset' => env('DB_CHARSET', 'utf8mb4'),
             'collation' => env('DB_COLLATION', 'utf8mb4_unicode_ci'),
