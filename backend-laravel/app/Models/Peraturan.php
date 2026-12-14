@@ -33,6 +33,12 @@ class Peraturan extends Model
         return $this->hasMany(Pasal::class, 'peraturan_id');
     }
 
+    /** Abstrak sumber ikut disimpan di tabel pasal, tetapi tidak dihitung sebagai pasal. */
+    public function pasalBernomor(): HasMany
+    {
+        return $this->pasal()->where('nomor_pasal', '!=', 'Materi Pokok');
+    }
+
     /**
      * Bentuk array untuk respon API. Kolom JSON kosong harus tampil sebagai
      * objek `{}` (bukan `[]`) agar sama dengan perilaku API versi Node.js.
@@ -40,7 +46,7 @@ class Peraturan extends Model
     public function toApiArray(): array
     {
         $data = $this->attributesToArray();
-        $data['status_detail_json'] = $this->status_detail_json ?: new \stdClass();
+        $data['status_detail_json'] = $this->status_detail_json ?: new \stdClass;
 
         return $data;
     }
